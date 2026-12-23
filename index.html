@@ -5,14 +5,266 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GwinLabs | Prevention with Precision</title>
   <meta name="description" content="Explore Gwin Laboratory’s 90+ biomarker checkup, Whole Exome Sequencing and specialist review.">
-  <link rel="stylesheet" href="./assets/css/styles.css">
-  <script defer src="./assets/js/portal.js"></script>
-  <script defer src="./assets/js/helix.js"></script>
+  <style>* {
+  box-sizing:border-box
+}
+
+body {
+  margin:0;
+  color:#102c40;
+  font:16px Arial,sans-serif
+}
+
+header,footer,nav,.actions {
+  display:flex;
+  align-items:center;
+  gap:2vw
+}
+
+header,footer {
+  justify-content:space-between;
+  padding:12px 7%
+}
+
+a,button {
+  color:inherit;
+  font:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  font-weight:600;
+  font-size:15px
+}
+
+a:hover {
+  color:#008385
+}
+
+button {
+  background:#006b70;
+  color:white;
+  border:0;
+  border-radius:40px;
+  padding:16px 24px
+}
+
+button:hover {
+  background:#084456
+}
+
+.logo {
+  width:144px;
+  display:block
+}
+
+.hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:linear-gradient(105deg,#f4fbfc 24%,#dcf5f4 68%,#aedfe3);
+  padding:clamp(72px,7vw,130px) 7%
+}
+
+canvas {
+  position:absolute;
+  width:56%;
+  height:100%;
+  right:0;
+  top:0;
+  z-index:-1
+}
+
+small {
+  color:#006c70;
+  text-transform:uppercase;
+  font:bold 12px Arial;
+  letter-spacing:2px
+}
+
+.hero small:before {
+  content:'';
+  display:inline-block;
+  background:#07999a;
+  width:28px;
+  height:2px;
+  vertical-align:middle;
+  margin-right:12px
+}
+
+h1,h2,h3 {
+  font-weight:500;
+  letter-spacing:-.055em;
+  margin:24px 0 18px
+}
+
+h1 {
+  font-size:clamp(58px,6.45vw,120px);
+  line-height:1.02
+}
+
+em {
+  font:italic 1.03em Georgia;
+  color:#007b7e
+}
+
+p,summary,label {
+  line-height:1.6;
+  color:#406071
+}
+
+.hero p {
+  font-size:clamp(17px,1.36vw,22px);
+  max-width:min(44vw,570px)
+}
+
+.actions {
+  margin-top:34px
+}
+
+.actions a {
+  border-bottom:1px solid;
+  padding:6px 0
+}
+
+section {
+  padding:64px 7%
+}
+
+h2 {
+  font-size:clamp(34px,3.3vw,66px);
+  margin-top:15px
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:4vw;
+  margin-top:36px
+}
+
+article,details,footer {
+  border-top:1px solid #bfdbdd;
+  padding-top:24px
+}
+
+h3 {
+  font-size:26px
+}
+
+.tint {
+  background:#f2f9f9
+}
+
+details {
+  padding-bottom:18px
+}
+
+summary {
+  cursor:pointer;
+  font-weight:bold
+}
+
+dialog {
+  width:min(460px,94%);
+  border:0;
+  border-radius:20px;
+  padding:30px;
+  color:inherit
+}
+
+dialog::backdrop {
+  background:#06253499
+}
+
+input,select {
+  display:block;
+  margin:6px 0 18px;
+  width:100%;
+  padding:12px;
+  font:inherit;
+  border:1px solid #86aaaa;
+  border-radius:8px
+}
+
+.close {
+  float:right;
+  padding:6px 11px
+}
+
+.plain {
+  background:none;
+  color:#006b70;
+  padding:10px
+}
+
+.plain:hover {
+  background:#e4f6f6
+}
+
+
+@media(max-width:800px) {
+  nav {
+  display:none
+}
+
+.logo {
+  width:110px
+}
+
+button {
+  padding:13px 16px;
+  font-size:14px
+}
+
+.hero {
+  padding:48px 6% 300px
+}
+
+canvas {
+  top:auto;
+  bottom:0;
+  width:100%;
+  height:295px
+}
+
+.hero p {
+  max-width:100%
+}
+
+h1 {
+  font-size:12vw
+}
+
+.grid {
+  grid-template-columns:1fr
+}
+
+.actions {
+  gap:18px;
+  flex-wrap:wrap
+}
+
+footer {
+  flex-wrap:wrap
+}
+
+section {
+  padding:42px 6%
+}
+
+
+}
+
+
+
+.logo { height: auto; }
+</style>
+  
+  
 </head>
 <body>
 <header>
 <a href="#" class=brand aria-label="GwinLabs home">
-<img class="logo" src="./assets/images/gwinlabs.svg" alt="Gwin Labs — Prevention with Precision" width="144" height="81">
+<img class="logo" src="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0ibG9nbyIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJHd2luIExhYnMg4oCUIFByZXZlbnRpb24gd2l0aCBQcmVjaXNpb24iIHZpZXdCb3g9IjAgMCA1NjUgMzE5IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJiIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEwMmM0NSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGFiYzEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYikiIHN0cm9rZS13aWR0aD0iNiI+CjxwYXRoIGQ9Ik0xNzggMjc0QzE3NCAyMzUgMjQ5IDIyNSAxOTggMTkyQzE0MSAxNTEgMjQxIDEzMyAyMzMgNzRNMjE3IDI3NEMyMTkgMjM4IDE0NCAyMjggMTk4IDE5MlMxNzAgMTI0IDE3MCA5MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0xNzkgMjY4aDM2bS0zMy04aDI2bS0yMC04aDE2bS0xNi0xNWgxN20tMjItOGgyOW0tMjktOGgyNm0tMjMtOGgxN20tMTMtMzRoMjhtLTM1LTloMzBtLTMwLTEwaDI0bS0yNS0zM2gzM20tMzcgOWg0MW0tNDAgOWgzMm0tMjUgN2gxMyIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU5YTdiNyIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMjA4IDZMMTgyIDE4TDE2MSAzOEwxNjAgNjFRMTgwIDk2IDIwNiA3M00yNTQgMzNRMTU5IDE4IDE4MyA3N00yNTYgMTAxUTI2MCA0MiAxOTQgNTdNMjI0IDk0UTI1NiA0NiAxODggNTlNMTI3IDYyUTE0NCAxMDUgMTk4IDkwIi8+CjxjaXJjbGUgY3g9IjIwOCIgY3k9IjYiIHI9IjMiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTgyIiBjeT0iMTgiIHI9IjQiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTYxIiBjeT0iMzgiIHI9IjUiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTYwIiBjeT0iNjEiIHI9IjYiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTcyIiBjeT0iNzUiIHI9IjMiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTI3IiBjeT0iNjIiIHI9IjQiIGZpbGw9IiMyNjY4ODciLz4KPGNpcmNsZSBjeD0iMTQ0IiBjeT0iODIiIHI9IjUiIGZpbGw9IiMyNjY4ODciLz4KPGNpcmNsZSBjeD0iMTcwIiBjeT0iOTIiIHI9IjYiIGZpbGw9IiMyNjY4ODciLz4KPGNpcmNsZSBjeD0iMTk4IiBjeT0iOTAiIHI9IjMiIGZpbGw9IiMyNjY4ODciLz4KPGNpcmNsZSBjeD0iMTg4IiBjeT0iNDQiIHI9IjQiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjA5IiBjeT0iMzIiIHI9IjUiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjMxIiBjeT0iMzAiIHI9IjYiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjU0IiBjeT0iMzMiIHI9IjMiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iNTkiIHI9IjQiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjU0IiBjeT0iNzgiIHI9IjUiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMTAxIiByPSI2IiBmaWxsPSIjNTRhYWJhIi8+CjxjaXJjbGUgY3g9IjIyNCIgY3k9Ijk0IiByPSIzIiBmaWxsPSIjNTRhYWJhIi8+CjxjaXJjbGUgY3g9IjIzMyIgY3k9Ijc1IiByPSI0IiBmaWxsPSIjNTRhYWJhIi8+CjxjaXJjbGUgY3g9IjE4NSIgY3k9IjEwMyIgcj0iNSIgZmlsbD0iIzU0YWFiYSIvPgo8Y2lyY2xlIGN4PSIxNDEiIGN5PSIzMyIgcj0iNiIgZmlsbD0iIzU0YWFiYSIvPgo8Y2lyY2xlIGN4PSIyNjgiIGN5PSI2OCIgcj0iMi41IiBmaWxsPSIjNTRhYWJhIi8+CjxjaXJjbGUgY3g9IjE3MyIgY3k9IjExNSIgcj0iMi41IiBmaWxsPSIjNTRhYWJhIi8+Cjx0ZXh0IGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjEyNiIgZmlsbD0iIzEwMjUzNiIgeT0iMjc0IiB0ZXh0TGVuZ3RoPSIxNzYiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyI+Z3c8L3RleHQ+Cjx0ZXh0IGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjEyNiIgZmlsbD0iIzEwMjUzNiIgeD0iMjI1IiB5PSIyNzQiPm48L3RleHQ+Cjx0ZXh0IGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjEzMCIgZmlsbD0iIzIxNjQ3YiIgeD0iMzE5IiB5PSIyNzQiIHRleHRMZW5ndGg9IjI0NSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nQW5kR2x5cGhzIj5sYWJzPC90ZXh0Pgo8dGV4dCB4PSI4MyIgeT0iMzE0IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgbGV0dGVyLXNwYWNpbmc9IjMiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0TGVuZ3RoPSI0NzgiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZmlsbD0iIzExMjgzOCI+UFJFVkVOVElPTiBXSVRIIFBSRUNJU0lPTjwvdGV4dD4KPC9zdmc+Cg==" alt="Gwin Labs — Prevention with Precision" width="144" height="81">
 </a>
 <nav>
 <a href="#package">Our test</a>
@@ -95,7 +347,7 @@
 </main>
 <footer>
 <div class=brand>
-<img class="logo" src="./assets/images/gwinlabs.svg" alt="Gwin Labs — Prevention with Precision" width="144" height="81">
+<img class="logo" src="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0ibG9nbyIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJHd2luIExhYnMg4oCUIFByZXZlbnRpb24gd2l0aCBQcmVjaXNpb24iIHZpZXdCb3g9IjAgMCA1NjUgMzE5IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJiIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzEwMmM0NSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGFiYzEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYikiIHN0cm9rZS13aWR0aD0iNiI+CjxwYXRoIGQ9Ik0xNzggMjc0QzE3NCAyMzUgMjQ5IDIyNSAxOTggMTkyQzE0MSAxNTEgMjQxIDEzMyAyMzMgNzRNMjE3IDI3NEMyMTkgMjM4IDE0NCAyMjggMTk4IDE5MlMxNzAgMTI0IDE3MCA5MiIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0xNzkgMjY4aDM2bS0zMy04aDI2bS0yMC04aDE2bS0xNi0xNWgxN20tMjItOGgyOW0tMjktOGgyNm0tMjMtOGgxN20tMTMtMzRoMjhtLTM1LTloMzBtLTMwLTEwaDI0bS0yNS0zM2gzM20tMzcgOWg0MW0tNDAgOWgzMm0tMjUgN2gxMyIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU5YTdiNyIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMjA4IDZMMTgyIDE4TDE2MSAzOEwxNjAgNjFRMTgwIDk2IDIwNiA3M00yNTQgMzNRMTU5IDE4IDE4MyA3N00yNTYgMTAxUTI2MCA0MiAxOTQgNTdNMjI0IDk0UTI1NiA0NiAxODggNTlNMTI3IDYyUTE0NCAxMDUgMTk4IDkwIi8+CjxjaXJjbGUgY3g9IjIwOCIgY3k9IjYiIHI9IjMiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTgyIiBjeT0iMTgiIHI9IjQiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTYxIiBjeT0iMzgiIHI9IjUiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTYwIiBjeT0iNjEiIHI9IjYiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTcyIiBjeT0iNzUiIHI9IjMiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMTI3IiBjeT0iNjIiIHI9IjQiIGZpbGw9IiMyNjY4ODciLz4KPGNpcmNsZSBjeD0iMTQ0IiBjeT0iODIiIHI9IjUiIGZpbGw9IiMyNjY4ODciLz4KPGNpcmNsZSBjeD0iMTcwIiBjeT0iOTIiIHI9IjYiIGZpbGw9IiMyNjY4ODciLz4KPGNpcmNsZSBjeD0iMTk4IiBjeT0iOTAiIHI9IjMiIGZpbGw9IiMyNjY4ODciLz4KPGNpcmNsZSBjeD0iMTg4IiBjeT0iNDQiIHI9IjQiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjA5IiBjeT0iMzIiIHI9IjUiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjMxIiBjeT0iMzAiIHI9IjYiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjU0IiBjeT0iMzMiIHI9IjMiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iNTkiIHI9IjQiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjU0IiBjeT0iNzgiIHI9IjUiIGZpbGw9IiM1NGFhYmEiLz4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMTAxIiByPSI2IiBmaWxsPSIjNTRhYWJhIi8+CjxjaXJjbGUgY3g9IjIyNCIgY3k9Ijk0IiByPSIzIiBmaWxsPSIjNTRhYWJhIi8+CjxjaXJjbGUgY3g9IjIzMyIgY3k9Ijc1IiByPSI0IiBmaWxsPSIjNTRhYWJhIi8+CjxjaXJjbGUgY3g9IjE4NSIgY3k9IjEwMyIgcj0iNSIgZmlsbD0iIzU0YWFiYSIvPgo8Y2lyY2xlIGN4PSIxNDEiIGN5PSIzMyIgcj0iNiIgZmlsbD0iIzU0YWFiYSIvPgo8Y2lyY2xlIGN4PSIyNjgiIGN5PSI2OCIgcj0iMi41IiBmaWxsPSIjNTRhYWJhIi8+CjxjaXJjbGUgY3g9IjE3MyIgY3k9IjExNSIgcj0iMi41IiBmaWxsPSIjNTRhYWJhIi8+Cjx0ZXh0IGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjEyNiIgZmlsbD0iIzEwMjUzNiIgeT0iMjc0IiB0ZXh0TGVuZ3RoPSIxNzYiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyI+Z3c8L3RleHQ+Cjx0ZXh0IGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjEyNiIgZmlsbD0iIzEwMjUzNiIgeD0iMjI1IiB5PSIyNzQiPm48L3RleHQ+Cjx0ZXh0IGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjEzMCIgZmlsbD0iIzIxNjQ3YiIgeD0iMzE5IiB5PSIyNzQiIHRleHRMZW5ndGg9IjI0NSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nQW5kR2x5cGhzIj5sYWJzPC90ZXh0Pgo8dGV4dCB4PSI4MyIgeT0iMzE0IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgbGV0dGVyLXNwYWNpbmc9IjMiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0TGVuZ3RoPSI0NzgiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIgZmlsbD0iIzExMjgzOCI+UFJFVkVOVElPTiBXSVRIIFBSRUNJU0lPTjwvdGV4dD4KPC9zdmc+Cg==" alt="Gwin Labs — Prevention with Precision" width="144" height="81">
 </div>
 <p>Gwin Laboratory · Interactive demo</p>
 <a href="#">Back to top ↑</a>
@@ -106,5 +358,107 @@
 <div id=panel>
 </div>
 </dialog>
-</body>
+<script>
+'use strict';
+
+// Preview only. No patient information is stored or sent.
+const modal = document.querySelector('dialog');
+const panel = document.querySelector('#panel');
+let slot = '';
+
+function book() {
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  panel.innerHTML = `
+    <h3>Schedule counseling</h3>
+    <p>90+ biomarkers + WES. This preview does not reserve an appointment.</p>
+    <form>
+      <label>Pre-test session
+        <select name="mode"><option>Video call</option><option>Phone call</option></select>
+      </label>
+      <label>Preferred date
+        <input required type="date" name="day" min="${today.toISOString().slice(0,10)}">
+      </label>
+      <label>Collection after consent
+        <select name="place"><option>Home</option><option>Clinic</option></select>
+      </label>
+      <button>Preview booking →</button>
+    </form>`;
+  panel.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const data = new FormData(event.target);
+    slot = [data.get('mode'), data.get('day'), data.get('place') + ' collection'].join(' · ');
+    showStatus();
+  };
+  modal.showModal();
+}
+
+function showStatus() {
+  panel.innerHTML = `
+    <h3>Patient portal</h3>
+    <p id="slot"></p>
+    <b>${slot ? 'Next · Pre-test counseling' : 'Sample received · Panel in progress'}</b>
+    <p>${slot ? 'Review family history and sign consent with your counselor before collection.'
+             : 'Blood panel and sequencing results will be reviewed by the specialist team before release.'}</p>
+    <button>${slot ? 'Edit preview' : 'Preview a booking'}</button>`;
+  panel.querySelector('#slot').textContent = slot || 'Sample kit GL-1024';
+  panel.querySelector('button').onclick = book;
+  modal.showModal();
+}
+
+document.querySelectorAll('[data-book]').forEach(button => button.onclick = book);
+document.querySelectorAll('[data-status]').forEach(button => button.onclick = showStatus);
+document.querySelector('[data-close]').onclick = () => modal.close();
+
+// Decorative DNA illustration. Draw in canvas coordinates scaled to the hero.
+let c=document.querySelector('canvas'),g=c.getContext('2d');
+
+function draw(){let w=c.clientWidth,h=c.clientHeight;
+c.width=w*2;
+c.height=h*2;
+g.setTransform(2,0,0,2,w,h);
+let s=Math.min(w/650,h/540);
+g.scale(s,s);
+g.rotate(.61);
+
+function bead(x,y,r,t){let a=g.createRadialGradient(x-r*.34,y-r*.44,0,x,y,r);
+a.addColorStop(0,'white');
+a.addColorStop(.32,t?'#7be8e4':'#61c8df');
+a.addColorStop(.8,t?'#069c9e':'#125278');
+a.addColorStop(1,t?'#057386':'#16394d');
+g.fillStyle=a;
+g.beginPath();
+g.arc(x,y,r,0,7);
+g.fill()}
+let seed=12,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+
+for(let i=0;
+i<240;
+i++){g.globalAlpha=.1+rand()*.35;
+bead(rand()*740-370,rand()*900-450,rand()**4*12+1,i%2)}
+let points=[];
+for(let y=-660;
+y<660;
+y+=5){let a=y/79+.4,x=119*Math.sin(a),z=Math.cos(a),m=18*Math.sin(y/140);
+
+if(y%20===0){g.globalAlpha=.45;
+g.strokeStyle='#369bab';
+g.lineWidth=3;
+g.beginPath();
+g.moveTo(m-x,y-23*z);
+g.lineTo(m+x,y+23*z);
+g.stroke();
+for(let j=-.9;
+j<1;
+j+=.075)points.push([m+j*x,y+j*23*z,4,j>0,j*z])}
+for(let k of [-1,1])for(let j=0;
+j<14;
+j++){let b=rand()*6.28,r=rand()*19;
+points.push([m+k*x+r*Math.cos(b),y+k*23*z+r*Math.sin(b),2+rand()*5,k>0,k*z+rand()*.1])}}
+points.sort((a,b)=>a[4]-b[4]).forEach(([x,y,r,t,z])=>{g.globalAlpha=.77+.2*z;
+bead(x,y,r*(1+.18*z),t)})}
+draw();
+window.addEventListener('resize', draw);
+
+</script></body>
 </html>
