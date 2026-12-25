@@ -1,50 +1,1630 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c330e">
-  <meta name="description" content="Gwin Labs brings preventive diagnostics and whole exome sequencing together with specialist-led guidance.">
-  <title>Gwin Labs | Prevention with Precision</title>
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="anatomy.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GWIN Labs Private Limited — Prevention With Precision | Genomic Interpretation &amp; Preventive Healthcare</title>
+  <meta name="description" content="GWIN Labs Private Limited (Gene Whirlpool Interpretation Network). Premium genomic interpretation, Whole Exome Sequencing analysis, and personalised preventive healthcare. Prevention With Precision." />
+  <meta name="theme-color" content="#060607" />
+
+  <!-- Custom SVG Favicon (DNA-to-Whirlpool I Emblem) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060607'/%3E%3Ccircle cx='32' cy='21' r='13' fill='none' stroke='%23B3001B' stroke-width='2.2'/%3E%3Cpath d='M32 8a9 9 0 0 1 9 9c0 4.8-3.8 8.2-9 8.2s-6.5-2.8-6.5-5.5 2.5-4.5 5-4.5 3.5 1.8 3.5 3.5' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M28 31c0 6 8 6 8 12s-8 6-8 12' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M36 31c0 6-8 6-8 12s8 6 8 12' fill='none' stroke='%23B3001B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='24' y1='56' x2='40' y2='56' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gwinRed: '#B3001B',
+            gwinRedDark: '#990014',
+            gwinBlack: '#060607',
+            gwinCharcoal: '#0D0D0F',
+            gwinWhite: '#FFFFFF',
+            gwinOffWhite: '#F4F4F5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Strict 3-color editorial baseline */
+    :root {
+      --red: #B3001B;
+      --red-dark: #990014;
+      --black: #060607;
+      --charcoal: #0D0D0F;
+      --white: #FFFFFF;
+      --offwhite: #F4F4F5;
+    }
+
+    html {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Hairline editorial rules */
+    .rule-white-subtle {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .rule-black-subtle {
+      border-color: rgba(6, 6, 7, 0.14);
+    }
+
+    /* Custom subtle animations (respecting prefers-reduced-motion) */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.85; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-spin-slow {
+      transform-origin: center;
+      animation: spinSlow 60s linear infinite;
+    }
+    .animate-spin-reverse-slow {
+      transform-origin: center;
+      animation: spinSlow 85s linear infinite reverse;
+    }
+    .animate-float-slow {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 65s linear infinite;
+    }
+    .ticker-wrapper:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* Organ hotspot styling */
+    .organ-node {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .organ-node .pulse-circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+    }
+    .organ-node.active .pulse-circle {
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+    .organ-node .core-dot {
+      transition: all 0.25s ease;
+    }
+    .organ-node:hover .core-dot,
+    .organ-node.active .core-dot {
+      fill: #B3001B;
+      r: 7;
+    }
+    .organ-path {
+      transition: stroke 0.35s ease, fill 0.35s ease, opacity 0.35s ease;
+    }
+    .organ-path.active {
+      stroke: #B3001B !important;
+      fill: rgba(179, 0, 27, 0.32) !important;
+      opacity: 1 !important;
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spin-slow,
+      .animate-spin-reverse-slow,
+      .animate-float-slow,
+      .ticker-track,
+      .organ-node.active .pulse-circle {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060607;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B3001B;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #990014;
+    }
+
+    /* Nav underline indicator */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: #B3001B;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+  </style>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="header-inner">
-      <a class="brand" href="#home" aria-label="Gwin Labs home"><span class="wordmark">gw<span class="brand-i"><img src="mark.svg" alt=""></span>n <span class="labs">labs</span></span><span class="tagline">PREVENTION WITH PRECISION</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
-      <nav id="navigation" aria-label="Main navigation"><a href="#anatomy">Anatomy explorer</a><a href="#solutions">Our tests</a><a href="#journey">How it works</a><a href="#care">Specialist care</a><a href="#faq">FAQs</a></nav>
-      <button class="button primary header-cta" data-book>Book a consultation <span aria-hidden="true">↗</span></button>
+<body class="bg-gwinBlack text-gwinWhite selection:bg-gwinRed selection:text-gwinWhite">
+
+  <!-- ==================== FIXED MINIMAL HEADER ==================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-gwinBlack/95 backdrop-blur-sm border-b rule-white-subtle transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Primary Custom GWIN Logo -->
+      <a href="#home" class="flex flex-col items-start group focus:outline-none" aria-label="GWIN Labs Private Limited Home">
+        <div class="flex items-center gap-2">
+          <!-- Custom Wordmark G W [DNA-Whirlpool I] N -->
+          <svg viewBox="0 0 186 44" class="h-8 sm:h-9 w-auto" role="img" aria-label="GWIN Logo">
+            <!-- G -->
+            <text x="0" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">G</text>
+            <!-- W -->
+            <text x="42" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">W</text>
+            <!-- Custom Stylized I: Double-Helix DNA transitioning into symmetrical Whirlpool Vortex -->
+            <g transform="translate(106, 2)">
+              <!-- Upper Whirlpool Vortex -->
+              <circle cx="12" cy="11" r="10.5" fill="none" stroke="#B3001B" stroke-width="1.3" opacity="0.9"/>
+              <path d="M12 0.8 A7.8 7.8 0 0 1 19.5 11 A5.5 5.5 0 0 1 9 14.5 A3.5 3.5 0 0 1 12.2 8.2 A2 2 0 0 1 14 10.5" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round"/>
+              <path d="M12 21.2 A7.8 7.8 0 0 1 4.5 11 A5.5 5.5 0 0 1 15 7.5" fill="none" stroke="#B3001B" stroke-width="1.15" stroke-linecap="round"/>
+              <!-- Center vortex node -->
+              <circle cx="12" cy="11" r="1.4" fill="#FFFFFF"/>
+              <!-- DNA Double Helix Stem forming the vertical bar of I -->
+              <path d="M9.5 20.5 C9.5 24, 14.5 24.5, 14.5 28 C14.5 31.5, 9.5 32, 9.5 35.5" fill="none" stroke="#FFFFFF" stroke-width="1.45" stroke-linecap="round"/>
+              <path d="M14.5 20.5 C14.5 24, 9.5 24.5, 9.5 28 C9.5 31.5, 14.5 32, 14.5 35.5" fill="none" stroke="#B3001B" stroke-width="1.45" stroke-linecap="round"/>
+              <!-- Base pair rungs -->
+              <line x1="10.5" y1="24.2" x2="13.5" y2="24.2" stroke="#FFFFFF" stroke-width="0.9" opacity="0.7"/>
+              <line x1="10.2" y1="28" x2="13.8" y2="28" stroke="#FFFFFF" stroke-width="0.9" opacity="0.7"/>
+              <line x1="10.5" y1="31.8" x2="13.5" y2="31.8" stroke="#FFFFFF" stroke-width="0.9" opacity="0.7"/>
+              <!-- Classical Serif Base of I -->
+              <line x1="5" y1="36.5" x2="19" y2="36.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="square"/>
+            </g>
+            <!-- N -->
+            <text x="142" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">N</text>
+          </svg>
+        </div>
+        <span class="text-[8.5px] sm:text-[9px] tracking-[0.3em] uppercase text-gwinOffWhite/75 font-medium mt-0.5 pl-0.5">
+          Prevention With Precision
+        </span>
+      </a>
+
+      <!-- Desktop Navigation (3 Minimal Links) -->
+      <nav class="hidden md:flex items-center gap-10" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active text-xs uppercase tracking-[0.22em] text-gwinWhite hover:text-gwinOffWhite transition-colors">Home</a>
+        <a href="#about" class="nav-link text-xs uppercase tracking-[0.22em] text-gwinOffWhite/75 hover:text-gwinWhite transition-colors">About Us</a>
+        <a href="#contact" class="nav-link text-xs uppercase tracking-[0.22em] text-gwinOffWhite/75 hover:text-gwinWhite transition-colors">Contact Us</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-gwinWhite focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
+        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M3 7h18M3 12h18M3 17h18" />
+        </svg>
+        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-gwinCharcoal border-b rule-white-subtle">
+      <nav class="flex flex-col px-6 py-6 gap-5">
+        <a href="#home" class="mobile-nav-link text-xs uppercase tracking-[0.24em] text-gwinWhite py-1">Home</a>
+        <a href="#anatomy" class="mobile-nav-link text-xs uppercase tracking-[0.24em] text-gwinOffWhite/70 py-1">Human Anatomy</a>
+        <a href="#programme" class="mobile-nav-link text-xs uppercase tracking-[0.24em] text-gwinOffWhite/70 py-1">Our Programme</a>
+        <a href="#about" class="mobile-nav-link text-xs uppercase tracking-[0.24em] text-gwinOffWhite/70 py-1">About Us</a>
+        <a href="#contact" class="mobile-nav-link text-xs uppercase tracking-[0.24em] text-gwinOffWhite/70 py-1">Contact Us</a>
+      </nav>
     </div>
   </header>
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true"></div>
-      <div class="hero-content"><div class="eyebrow light"><span class="pulse"></span> PRECISION DIAGNOSTICS &amp; GENOMICS</div>
-        <h1 id="hero-title">Prevention with<br><em>precision.</em></h1>
-        <p>Understand your health in greater depth with comprehensive blood biomarkers, whole exome sequencing and specialist-led guidance.</p>
-        <div class="hero-actions"><button class="button aqua" data-book>Book a consultation <span aria-hidden="true">↗</span></button><a class="text-link" href="#solutions">Explore our tests <span aria-hidden="true">→</span></a></div>
+
+  <main>
+    <!-- ==================== SECTION 1: HERO (HOME) ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-gwinBlack">
+      <!-- Subtle Editorial Animated DNA-to-Whirlpool Motif (Right Background) -->
+      <div class="pointer-events-none absolute right-[-14%] sm:right-[-6%] lg:right-[2%] top-1/2 -translate-y-1/2 w-[480px] sm:w-[620px] lg:w-[700px] opacity-25 lg:opacity-35" aria-hidden="true">
+        <svg viewBox="0 0 600 600" class="w-full h-full">
+          <!-- Outer concentric whirlpool rings -->
+          <g class="animate-spin-slow">
+            <circle cx="300" cy="300" r="270" fill="none" stroke="#FFFFFF" stroke-width="0.6" stroke-dasharray="6 10" opacity="0.5"/>
+            <circle cx="300" cy="300" r="230" fill="none" stroke="#B3001B" stroke-width="0.9" stroke-dasharray="14 8" opacity="0.7"/>
+            <circle cx="300" cy="300" r="190" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.4"/>
+          </g>
+          <!-- Counter-rotating vortex arcs -->
+          <g class="animate-spin-reverse-slow">
+            <path d="M300 130 A170 170 0 0 1 470 300" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.6"/>
+            <path d="M300 470 A170 170 0 0 1 130 300" fill="none" stroke="#B3001B" stroke-width="1.4" opacity="0.8"/>
+            <path d="M300 170 A130 130 0 0 1 430 300" fill="none" stroke="#B3001B" stroke-width="0.8" opacity="0.7"/>
+            <path d="M300 430 A130 130 0 0 1 170 300" fill="none" stroke="#FFFFFF" stroke-width="0.8" opacity="0.5"/>
+          </g>
+          <!-- Central Geometric DNA-to-Whirlpool Axis -->
+          <g class="animate-float-slow">
+            <circle cx="300" cy="215" r="56" fill="none" stroke="#B3001B" stroke-width="1.3"/>
+            <path d="M300 159 A42 42 0 0 1 342 215 A28 28 0 0 1 280 232 A16 16 0 0 1 300 198" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+            <!-- Helix stem descending -->
+            <path d="M276 270 C276 320, 324 320, 324 370 C324 420, 276 420, 276 470" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+            <path d="M324 270 C324 320, 276 320, 276 370 C276 420, 324 420, 324 470" fill="none" stroke="#B3001B" stroke-width="1.4"/>
+            <!-- Base pairs -->
+            <line x1="286" y1="295" x2="314" y2="295" stroke="#FFFFFF" stroke-width="0.7" opacity="0.6"/>
+            <line x1="292" y1="320" x2="308" y2="320" stroke="#FFFFFF" stroke-width="0.7" opacity="0.6"/>
+            <line x1="286" y1="345" x2="314" y2="345" stroke="#FFFFFF" stroke-width="0.7" opacity="0.6"/>
+            <line x1="286" y1="395" x2="314" y2="395" stroke="#FFFFFF" stroke-width="0.7" opacity="0.6"/>
+            <line x1="292" y1="420" x2="308" y2="420" stroke="#FFFFFF" stroke-width="0.7" opacity="0.6"/>
+            <line x1="286" y1="445" x2="314" y2="445" stroke="#FFFFFF" stroke-width="0.7" opacity="0.6"/>
+          </g>
+        </svg>
       </div>
-      <div class="art-label" aria-hidden="true"><span></span> GENOMIC VISUALIZATION</div>
-    </section>
-    <section class="highlights" aria-label="Service highlights">
-      <div><strong>90<span>+</span></strong><small>Blood parameters</small></div><div><strong>WES</strong><small>Whole exome sequencing</small></div><div><strong>3</strong><small>Specialist perspectives</small></div><div><strong>Home / Clinic</strong><small>Collection options</small></div>
-    </section>
-    <section id="anatomy" class="anatomy-section" aria-labelledby="anatomy-title"><div class="anatomy-scroll"><div class="anatomy-stage"><div class="anatomy-intro"><div class="eyebrow"><span class="rule"></span> INTERACTIVE GENOMICS</div><h2 id="anatomy-title">Explore the human systems</h2><p>Rotate the model and discover how genetic findings can relate to different organs.</p></div><div class="anatomy-layout"><div class="model-panel"><div class="model-top"><span class="model-live"><i></i> 3D ANATOMY</span><span id="angle-readout">FRONT VIEW</span></div><div class="canvas-wrap"><canvas id="anatomy-canvas" aria-label="Interactive three-dimensional anatomical illustration. Use the system buttons to explore organs." tabindex="0"></canvas></div><div class="model-controls"><button id="rotate-left" aria-label="Rotate model left">↶</button><span>Drag or scroll to rotate</span><button id="rotate-right" aria-label="Rotate model right">↷</button><button id="rotate-reset">Reset</button></div></div><div class="system-panel"><div class="system-label">SELECT A BODY SYSTEM</div><div class="system-tabs" role="group" aria-label="Body systems"><button data-system="nervous" aria-pressed="false">Nervous</button><button data-system="cardiovascular" aria-pressed="true">Cardiovascular</button><button data-system="respiratory" aria-pressed="false">Respiratory</button><button data-system="metabolic" aria-pressed="false">Metabolic</button><button data-system="hepatic" aria-pressed="false">Hepatic</button><button data-system="renal" aria-pressed="false">Renal</button></div><div class="system-info" aria-live="polite"><div class="system-kicker">ILLUSTRATIVE ASSOCIATION</div><h3 id="system-title"></h3><p id="system-description"></p><div class="gene-box"><span>GENE</span><strong id="system-gene"></strong><span>ASSOCIATED CONDITION</span><strong id="system-condition"></strong></div><p class="system-note" id="system-note"></p></div></div></div></div></div><div class="classification"><div><div class="eyebrow"><span class="rule"></span> CLINICAL GENETICS</div><h3>ACMG / AMP classification</h3><p>Sequence variants are classified using evidence. Explore the five categories below.</p></div><div class="class-explorer"><label for="class-select">Variant classification</label><select id="class-select"><option>Pathogenic</option><option>Likely pathogenic</option><option selected>Uncertain significance</option><option>Likely benign</option><option>Benign</option></select><p id="class-description" aria-live="polite"></p></div></div><p class="anatomy-disclaimer">Educational illustration only. A gene association does not establish a diagnosis or personal risk. Clinical interpretation requires qualified specialists. <a href="https://clinicalgenome.org/tools/clingen-variant-classification-guidance/" target="_blank" rel="noopener noreferrer">ClinGen guidance ↗</a></p></section><section class="section" id="solutions"><div class="section-heading"><div><div class="eyebrow"><span class="rule"></span> OUR TESTING PLATFORM</div><h2>A clearer picture of your health</h2></div><p>Explore complementary layers of preventive screening and genomic insight, with clinical context at every step.</p></div>
-      <div class="cards">
-        <article class="card"><div class="card-visual blood" aria-hidden="true"><svg viewBox="0 0 120 90"><path d="M60 9 C50 28 32 43 32 58a28 28 0 0 0 56 0C88 43 70 28 60 9Z"/><path d="M43 57c0 10 7 17 16 19"/></svg></div><div class="card-body"><span class="index">01 / SCREENING</span><h3>Whole-body checkup</h3><p>Explore 90+ blood parameters across metabolic, lipid, thyroid, liver, kidney and other health systems.</p><button class="card-link" data-detail="blood">View test details <span>→</span></button></div></article>
-        <article class="card"><div class="card-visual genome" aria-hidden="true"><svg viewBox="0 0 120 90"><path d="M37 9C110 31 10 58 83 81M83 9C10 31 110 58 37 81M46 15h28M59 26h3M45 37h30M45 52h30M59 64h3M46 75h28"/></svg></div><div class="card-body"><span class="index">02 / GENOMICS</span><h3>Whole exome sequencing</h3><p>Review genetic variants with proprietary bioinformatics interpretation and clearly explained limitations.</p><button class="card-link" data-detail="wes">View test details <span>→</span></button></div></article>
-        <article class="card"><div class="card-visual care" aria-hidden="true"><svg viewBox="0 0 120 90"><circle cx="60" cy="27" r="13"/><path d="M34 76v-9c0-15 11-24 26-24s26 9 26 24v9zM49 57l11 10 11-10"/></svg></div><div class="card-body"><span class="index">03 / GUIDANCE</span><h3>Specialist-led care</h3><p>Connect your results with guidance from a genetic counselor, physician and dietician.</p><button class="card-link" data-detail="care">Meet the care team <span>→</span></button></div></article>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28 w-full">
+        <div class="max-w-3xl">
+          <!-- Official Tagline Label -->
+          <div class="inline-flex items-center gap-3 mb-7">
+            <span class="w-8 h-px bg-gwinRed"></span>
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-gwinOffWhite font-medium">
+              Prevention With Precision
+            </p>
+          </div>
+
+          <!-- Editorial Headline -->
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-[82px] font-medium leading-[1.03] tracking-tight text-gwinWhite mb-8">
+            Your Genes.<br />
+            Your Health.<br />
+            <span class="text-gwinRed italic font-normal">Your Future.</span>
+          </h1>
+
+          <!-- Supporting Text -->
+          <p class="text-base sm:text-lg text-gwinOffWhite/80 font-light leading-relaxed max-w-2xl mb-11">
+            Discover the science within you. GWIN brings together genomic interpretation, comprehensive health assessment and personalised preventive healthcare to help you understand your health risks and make informed decisions about your future.
+          </p>
+
+          <!-- Prominent CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="#programme" class="inline-flex items-center justify-center px-8 py-4 bg-gwinRed hover:bg-gwinRedDark text-gwinWhite text-xs uppercase tracking-[0.22em] font-medium transition-colors duration-200 border border-gwinRed">
+              Explore Our Services
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 bg-transparent hover:bg-gwinWhite hover:text-gwinBlack text-gwinWhite text-xs uppercase tracking-[0.22em] font-medium transition-colors duration-200 border border-gwinWhite">
+              Contact GWIN
+            </a>
+          </div>
+
+          <!-- Subtle Editorial Metadata Line -->
+          <div class="mt-16 pt-8 border-t rule-white-subtle grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
+            <div>
+              <span class="block text-gwinOffWhite/45 uppercase tracking-[0.2em] mb-1">Entity</span>
+              <span class="text-gwinOffWhite/90 font-light">GWIN Labs Private Limited</span>
+            </div>
+            <div>
+              <span class="block text-gwinOffWhite/45 uppercase tracking-[0.2em] mb-1">Full Form</span>
+              <span class="text-gwinOffWhite/90 font-light">Gene Whirlpool Interpretation Network</span>
+            </div>
+            <div>
+              <span class="block text-gwinOffWhite/45 uppercase tracking-[0.2em] mb-1">Focus</span>
+              <span class="text-gwinOffWhite/90 font-light">Genomic Interpretation &amp; Longevity</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="section journey" id="journey"><div class="eyebrow"><span class="rule"></span> PATIENT JOURNEY</div><h2>From consultation to insight</h2><div class="steps"><div><b>01</b><h3>Consult &amp; consent</h3><p>Schedule genetic counseling, review consent and share relevant family history.</p></div><div><b>02</b><h3>Sample collection</h3><p>Choose a home or clinic appointment with a certified phlebotomist.</p></div><div><b>03</b><h3>Lab analysis</h3><p>Biomarker testing and WES interpretation progress through review.</p></div><div><b>04</b><h3>Review &amp; discuss</h3><p>Receive your reviewed results and discuss next steps with specialists.</p></div></div></section>
-    <section class="section care-section" id="care"><div><div class="eyebrow"><span class="rule"></span> MULTIDISCIPLINARY CARE</div><h2>Expert context for every result</h2><p>Screening results and exploratory genomic insights are reviewed in context. Your care team can help you understand what may warrant follow-up.</p></div><div class="specialists"><div><b>Genetic counselor</b><span>Inheritance, variant implications and counseling</span></div><div><b>Physician</b><span>Clinical correlation and referral guidance</span></div><div><b>Dietician</b><span>Nutrition guidance informed by relevant markers</span></div></div></section>
-    <section class="section faq" id="faq"><div class="eyebrow"><span class="rule"></span> COMMON QUESTIONS</div><h2>Frequently asked questions</h2><details><summary>What is whole exome sequencing?</summary><p>WES examines protein-coding regions of DNA. Its findings may require clinical confirmation and counseling.</p></details><details><summary>Is genetic counseling required?</summary><p>Yes. Pre-test counseling helps you understand the scope, limitations and potential implications before consenting.</p></details><details><summary>Can I book a home collection?</summary><p>Home and clinic collection options can be requested during consultation scheduling, subject to availability.</p></details><details><summary>Does a screening result establish a diagnosis?</summary><p>Screening and exploratory genomic findings require interpretation by qualified clinicians. Follow-up testing may be recommended.</p></details></section>
-    <section class="cta"><div><div class="eyebrow light">GET STARTED</div><h2>Take the first step.</h2></div><button class="button aqua" data-book>Book a consultation <span>↗</span></button></section>
+
+    <!-- ==================== SECTION 2: INTERACTIVE HUMAN ANATOMY EXPERIENCE ==================== -->
+    <section id="anatomy" class="bg-gwinCharcoal border-t rule-white-subtle py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Section Header -->
+        <div class="max-w-3xl mb-14 lg:mb-16">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-6 h-px bg-gwinRed"></span>
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gwinOffWhite/70">Interactive Educational Atlas</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-gwinWhite mb-5">
+            Explore the Human Genome <span class="italic font-normal text-gwinOffWhite/85">by Organ System</span>
+          </h2>
+          <p class="text-sm sm:text-base text-gwinOffWhite/70 font-light leading-relaxed">
+            Select any of the nine major body systems to examine scientifically established inherited conditions, associated genes, and the clinical scope—and limitations—of Whole Exome Sequencing (WES).
+          </p>
+        </div>
+
+        <!-- Mobile Organ Pill Selector (Touch Friendly) -->
+        <div class="flex lg:hidden gap-2 overflow-x-auto pb-4 mb-6 -mx-5 px-5" id="mobile-organ-pills" aria-label="Organ system selector">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Main 3-Column Editorial Anatomy Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          
+          <!-- Left Column: Desktop 9 Organ Systems Navigation List -->
+          <div class="hidden lg:flex lg:col-span-3 flex-col border-t rule-white-subtle" id="desktop-organ-list">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Center Column: Refined Editorial Human Body SVG Silhouette -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center bg-gwinBlack border rule-white-subtle p-6 sm:p-8 relative overflow-hidden">
+            <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.24em] text-gwinOffWhite/40">FIG 01. — ANATOMICAL ATLAS</span>
+            <span class="absolute bottom-4 right-4 text-[10px] uppercase tracking-[0.2em] text-gwinRed">HOVER / SELECT</span>
+
+            <svg id="anatomy-svg" viewBox="0 0 320 580" class="w-full max-w-[300px] sm:max-w-[320px] h-auto select-none" role="img" aria-label="Interactive human anatomy illustration">
+              <!-- Subtle ambient DNA arc behind figure -->
+              <path d="M55 90 C 15 220, 305 340, 265 490" fill="none" stroke="#FFFFFF" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.18"/>
+              <path d="M265 90 C 305 220, 15 340, 55 490" fill="none" stroke="#B3001B" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.28"/>
+
+              <!-- Refined Anatomical Silhouette Linework (Pure White) -->
+              <g id="silhouette" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+                <!-- Head & Neck -->
+                <path d="M160 22 C180 22, 192 38, 192 58 C192 78, 180 96, 173 102 L173 118 C186 124, 212 132, 224 146 C236 160, 242 200, 248 250 L256 300 C258 310, 250 315, 245 308 L232 250 C226 218, 222 195, 214 176 L212 220 C212 255, 206 286, 214 316 C220 340, 218 370, 210 420 L204 520 C204 532, 210 540, 208 548 C202 554, 186 552, 182 544 L178 440 L166 340 C163 328, 157 328, 154 340 L142 440 L138 544 C134 552, 118 554, 112 548 C110 540, 116 532, 116 520 L110 420 C102 370, 100 340, 106 316 C114 286, 108 255, 108 220 L106 176 C98 195, 94 218, 88 250 L75 308 C70 315, 62 310, 64 300 L72 250 C78 200, 84 160, 96 146 C108 132, 134 124, 147 118 L147 102 C140 96, 128 78, 128 58 C128 38, 140 22, 160 22 Z"/>
+                <!-- Subtle centerline & ribs reference -->
+                <line x1="160" y1="118" x2="160" y2="295" stroke="rgba(255,255,255,0.12)" stroke-dasharray="2 4"/>
+              </g>
+
+              <!-- ORGAN PATHS (Highlighted in Deep Red when active) -->
+              <!-- 1. Brain & Nervous System -->
+              <g id="path-nervous" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
+                <ellipse cx="160" cy="48" rx="20" ry="16" />
+                <line x1="160" y1="64" x2="160" y2="270" stroke-width="1.4" stroke-dasharray="3 2"/>
+              </g>
+
+              <!-- 9. Eyes & Sensory Systems -->
+              <g id="path-sensory" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.08)" stroke-width="1">
+                <circle cx="148" cy="64" r="3.5" />
+                <circle cx="172" cy="64" r="3.5" />
+                <path d="M128 60 L124 68" stroke-width="1.4"/>
+                <path d="M192 60 L196 68" stroke-width="1.4"/>
+              </g>
+
+              <!-- 6. Endocrine System (Thyroid + Adrenals) -->
+              <g id="path-endocrine" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
+                <path d="M150 112 Q160 118 170 112 Q173 121 160 120 Q147 121 150 112 Z" />
+                <path d="M138 228 L146 225" stroke-width="1.5"/>
+                <path d="M182 228 L174 225" stroke-width="1.5"/>
+              </g>
+
+              <!-- 3. Respiratory System (Lungs) -->
+              <g id="path-respiratory" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
+                <path d="M154 146 C132 146, 122 164, 122 192 C122 206, 134 210, 152 204 Z" />
+                <path d="M166 146 C188 146, 198 164, 198 192 C198 206, 186 210, 168 204 Z" />
+              </g>
+
+              <!-- 2. Cardiovascular System (Heart) -->
+              <g id="path-cardiovascular" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.08)" stroke-width="1.1">
+                <path d="M160 166 C154 158, 144 166, 152 182 C158 194, 166 198, 170 192 C178 182, 174 162, 164 164 Z" />
+              </g>
+
+              <!-- 4. Digestive System (Liver, Stomach, Intestines) -->
+              <g id="path-digestive" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
+                <path d="M126 214 L158 214 C156 226, 142 230, 126 226 Z" />
+                <path d="M160 218 C178 218, 188 228, 182 240 C172 248, 158 242, 160 232 Z" />
+                <rect x="134" y="248" width="52" height="32" rx="10" />
+              </g>
+
+              <!-- 5. Renal & Urinary System (Kidneys) -->
+              <g id="path-renal" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
+                <ellipse cx="141" cy="238" rx="6" ry="10" />
+                <ellipse cx="179" cy="238" rx="6" ry="10" />
+              </g>
+
+              <!-- 8. Reproductive System -->
+              <g id="path-reproductive" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
+                <path d="M144 300 L176 300 L166 322 L154 322 Z" />
+              </g>
+
+              <!-- 7. Musculoskeletal System (Limbs / Femur & Spine lines) -->
+              <g id="path-musculoskeletal" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.04)" stroke-width="1.4">
+                <line x1="126" y1="350" x2="122" y2="480" />
+                <line x1="194" y1="350" x2="198" y2="480" />
+                <line x1="88" y1="185" x2="72" y2="275" />
+                <line x1="232" y1="185" x2="248" y2="275" />
+              </g>
+
+              <!-- INTERACTIVE HOTSPOT NODES -->
+              <g class="organ-node" data-organ="nervous" transform="translate(160, 48)">
+                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
+                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
+              </g>
+              <g class="organ-node" data-organ="sensory" transform="translate(174, 64)">
+                <circle class="pulse-circle" r="9" fill="none" stroke="#B3001B" stroke-width="1.5"/>
+                <circle class="core-dot" r="4.5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
+              </g>
+              <g class="organ-node" data-organ="endocrine" transform="translate(160, 116)">
+                <circle class="pulse-circle" r="9" fill="none" stroke="#B3001B" stroke-width="1.5"/>
+                <circle class="core-dot" r="4.5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
+              </g>
+              <g class="organ-node" data-organ="cardiovascular" transform="translate(164, 178)">
+                <circle class="pulse-circle" r="11" fill="none" stroke="#B3001B" stroke-width="1.5"/>
+                <circle class="core-dot" r="5.5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
+              </g>
+              <g class="organ-node" data-organ="respiratory" transform="translate(136, 176)">
+                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
+                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
+              </g>
+              <g class="organ-node" data-organ="digestive" transform="translate(160, 260)">
+                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
+                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
+              </g>
+              <g class="organ-node" data-organ="renal" transform="translate(182, 238)">
+                <circle class="pulse-circle" r="9" fill="none" stroke="#B3001B" stroke-width="1.5"/>
+                <circle class="core-dot" r="4.5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
+              </g>
+              <g class="organ-node" data-organ="reproductive" transform="translate(160, 310)">
+                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
+                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
+              </g>
+              <g class="organ-node" data-organ="musculoskeletal" transform="translate(196, 415)">
+                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
+                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right Column: Editorial Organ Detail Panel -->
+          <div class="lg:col-span-5 bg-gwinBlack border rule-white-subtle p-7 sm:p-9 min-h-[460px] flex flex-col justify-between transition-opacity duration-300" id="organ-detail-panel">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b rule-white-subtle">
+                <span id="detail-index" class="text-[11px] uppercase tracking-[0.26em] text-gwinRed font-medium">SYSTEM 02</span>
+                <span id="detail-wes-badge" class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 border border-gwinRed text-gwinWhite bg-gwinRed/20">
+                  WES Utility: Established
+                </span>
+              </div>
+
+              <h3 id="detail-title" class="font-serif text-3xl sm:text-4xl font-medium text-gwinWhite mb-2">Cardiovascular System</h3>
+              <p id="detail-substructures" class="text-xs uppercase tracking-[0.2em] text-gwinOffWhite/55 mb-6">Heart · Blood Vessels</p>
+
+              <p id="detail-relevance" class="text-sm text-gwinOffWhite/80 font-light leading-relaxed mb-6">
+                Inherited structural, electrical, and lipid-metabolism variants can elevate risk for cardiomyopathies, arrhythmias, and premature coronary disease. Early identification supports targeted clinical surveillance.
+              </p>
+
+              <div class="mb-6">
+                <h4 class="text-[11px] uppercase tracking-[0.22em] text-gwinOffWhite/55 mb-3">Relevant Inherited Conditions</h4>
+                <ul id="detail-conditions" class="space-y-2 text-sm text-gwinWhite/90 font-light">
+                  <!-- Populated by JS -->
+                </ul>
+              </div>
+
+              <div class="mb-6">
+                <h4 class="text-[11px] uppercase tracking-[0.22em] text-gwinOffWhite/55 mb-2.5">Scientifically Established Associated Genes</h4>
+                <div id="detail-genes" class="flex flex-wrap gap-2">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t rule-white-subtle flex flex-col gap-4">
+              <p id="detail-disclaimer" class="text-[11px] leading-relaxed text-gwinOffWhite/50 font-light">
+                Clinical Disclaimer: Presence of a genetic variant does not equal a disease diagnosis. Whole Exome Sequencing (WES) does not detect every variant type (e.g., deep intronic or certain structural rearrangements) and is not a substitute for clinical evaluation.
+              </p>
+              <button id="filter-directory-btn" class="self-start text-xs uppercase tracking-[0.2em] text-gwinWhite hover:text-gwinRed border-b border-gwinRed pb-1 transition-colors">
+                View System in Disease Explorer ↓
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: CONTINUOUS DISEASE TICKER & EXPLORER ==================== -->
+    <section id="explorer" class="bg-gwinBlack border-t rule-white-subtle pt-16 pb-24 lg:pb-32">
+      <!-- Continuous Horizontally Scrolling Ticker -->
+      <div class="border-y rule-white-subtle py-5 bg-gwinCharcoal ticker-wrapper overflow-hidden" aria-label="Inherited genetic conditions ticker">
+        <div class="ticker-track flex items-center gap-12 whitespace-nowrap text-xs uppercase tracking-[0.22em] text-gwinOffWhite/85">
+          <!-- Set 1 -->
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gwinRed"></span><strong class="text-gwinWhite font-medium">Hereditary Cancers:</strong> Hereditary Breast &amp; Ovarian Cancer · Lynch Syndrome · FAP · Li-Fraumeni Syndrome · Multiple Endocrine Neoplasia · Hereditary Retinoblastoma · Von Hippel–Lindau Syndrome</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gwinRed"></span><strong class="text-gwinWhite font-medium">Cardiovascular &amp; Metabolic:</strong> Hypertrophic Cardiomyopathy · Dilated Cardiomyopathy · Long QT Syndrome · Familial Hypercholesterolaemia · Inherited Arrhythmia Syndromes · Monogenic Diabetes · Familial Cardiometabolic Disorders</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gwinRed"></span><strong class="text-gwinWhite font-medium">Neurological &amp; Neuromuscular:</strong> Hereditary Ataxias · Charcot–Marie–Tooth Disease · Hereditary Spastic Paraplegia · Duchenne &amp; Becker Muscular Dystrophy · Spinal Muscular Atrophy · Epilepsy-Associated Genetic Disorders · Huntington-like Hereditary Disorders</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gwinRed"></span><strong class="text-gwinWhite font-medium">Other Inherited Conditions:</strong> Marfan Syndrome · Ehlers–Danlos Syndromes · Polycystic Kidney Disease · Inherited Retinal Disorders · Thalassaemia · Cystic Fibrosis · Inborn Errors of Metabolism · Primary Immunodeficiencies</span>
+          <!-- Set 2 (Seamless Loop) -->
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gwinRed"></span><strong class="text-gwinWhite font-medium">Hereditary Cancers:</strong> Hereditary Breast &amp; Ovarian Cancer · Lynch Syndrome · FAP · Li-Fraumeni Syndrome · Multiple Endocrine Neoplasia · Hereditary Retinoblastoma · Von Hippel–Lindau Syndrome</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gwinRed"></span><strong class="text-gwinWhite font-medium">Cardiovascular &amp; Metabolic:</strong> Hypertrophic Cardiomyopathy · Dilated Cardiomyopathy · Long QT Syndrome · Familial Hypercholesterolaemia · Inherited Arrhythmia Syndromes · Monogenic Diabetes · Familial Cardiometabolic Disorders</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gwinRed"></span><strong class="text-gwinWhite font-medium">Neurological &amp; Neuromuscular:</strong> Hereditary Ataxias · Charcot–Marie–Tooth Disease · Hereditary Spastic Paraplegia · Duchenne &amp; Becker Muscular Dystrophy · Spinal Muscular Atrophy · Epilepsy-Associated Genetic Disorders · Huntington-like Hereditary Disorders</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-gwinRed"></span><strong class="text-gwinWhite font-medium">Other Inherited Conditions:</strong> Marfan Syndrome · Ehlers–Danlos Syndromes · Polycystic Kidney Disease · Inherited Retinal Disorders · Thalassaemia · Cystic Fibrosis · Inborn Errors of Metabolism · Primary Immunodeficiencies</span>
+        </div>
+      </div>
+
+      <!-- Mandatory Scientific Disclaimer Directly Beneath Ticker -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mt-5 mb-16">
+        <p class="text-[11px] sm:text-xs text-gwinOffWhite/55 font-light leading-relaxed max-w-5xl">
+          <span class="text-gwinRed uppercase tracking-[0.18em] font-medium mr-2">Scientific Notice:</span>
+          This is an illustrative selection and not an exhaustive list of diseases detectable through Whole Exome Sequencing (WES). Detection depends on gene coverage, variant type, clinical validity, and interpretation. A genetic variant does not automatically mean a person has or will develop a disease.
+        </p>
+      </div>
+
+      <!-- Searchable & Filterable Genetic Condition Directory -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-6 h-px bg-gwinRed"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-gwinOffWhite/70">Condition Directory</span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-gwinWhite">
+              Genetic Condition Explorer
+            </h2>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="w-full lg:w-96">
+            <label for="condition-search" class="sr-only">Search conditions or genes</label>
+            <input
+              id="condition-search"
+              type="text"
+              placeholder="Search condition, category, or gene (e.g. BRCA1)..."
+              class="w-full bg-gwinCharcoal border rule-white-subtle focus:border-gwinRed text-gwinWhite placeholder:text-gwinOffWhite/40 px-4 py-3 text-sm focus:outline-none transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-filters" class="flex flex-wrap gap-2 mb-10">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Results Grid -->
+        <div id="condition-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <p id="no-results-msg" class="hidden text-center py-12 text-gwinOffWhite/60 font-light text-sm border rule-white-subtle">
+          No matching genetic conditions found. Try adjusting your search term or category filter.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: OUR PREMIUM HEALTH PROGRAMME ==================== -->
+    <section id="programme" class="bg-gwinWhite text-gwinBlack py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Header -->
+        <div class="max-w-3xl mb-16">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-6 h-px bg-gwinRed"></span>
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gwinBlack/60">Integrated Clinical Care</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-gwinBlack mb-5">
+            Our Premium Health Programme
+          </h2>
+          <p class="text-sm sm:text-base text-gwinBlack/75 font-light leading-relaxed">
+            A structured, twelve-component preventive healthcare programme integrating outsourced Whole Exome Sequencing, comprehensive diagnostic assessment, proprietary GWIN bioinformatics, and ongoing professional consultation.
+          </p>
+        </div>
+
+        <!-- Legend: GWIN Services vs External Partner Services -->
+        <div class="flex flex-wrap items-center gap-6 mb-10 pb-6 border-b rule-black-subtle text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 bg-gwinRed inline-block"></span>
+            <span class="uppercase tracking-[0.18em] font-medium text-gwinBlack">GWIN Services</span>
+            <span class="text-gwinBlack/60 font-light">(Bioinformatics, Interpretation, Report, Coordination)</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 border border-gwinBlack inline-block"></span>
+            <span class="uppercase tracking-[0.18em] font-medium text-gwinBlack">External Partner Services</span>
+            <span class="text-gwinBlack/60 font-light">(Diagnostic Lab Checkup, Sequencing, Clinical Consultations)</span>
+          </div>
+        </div>
+
+        <!-- 12 Programme Components Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l rule-black-subtle mb-20">
+          <div class="p-7 border-r border-b rule-black-subtle">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinBlack/40">01</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 border border-gwinBlack text-gwinBlack">External Partner</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Blood Sample Collection</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Coordinated peripheral blood collection with structured clinical and family history intake.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinBlack/40">02</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 border border-gwinBlack text-gwinBlack">External Partner</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Comprehensive Whole-Body Checkup</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Diagnostic evaluation coordinated through external qualified diagnostic laboratory partners.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinBlack/40">03</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 border border-gwinBlack text-gwinBlack">External Partner</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">DNA Extraction</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">High-quality genomic DNA isolation performed by an external sequencing provider.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinBlack/40">04</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 border border-gwinBlack text-gwinBlack">External Partner</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Whole Exome Sequencing (WES)</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Protein-coding exon sequencing conducted via an external sequencing laboratory.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle bg-gwinOffWhite">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinRed">05</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 bg-gwinRed text-gwinWhite">GWIN Core</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Proprietary Bioinformatics Analysis</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Quality assessment, alignment, variant calling, and annotation using proprietary GWIN software.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle bg-gwinOffWhite">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinRed">06</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 bg-gwinRed text-gwinWhite">GWIN Core</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">ACMG/AMP Variant Interpretation</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Evidence-based clinical variant classification following ACMG/AMP guidelines where applicable.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle bg-gwinOffWhite">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinRed">07</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 bg-gwinRed text-gwinWhite">GWIN Core</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Integrated Genomic–Clinical Synthesis</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Contextual interpretation combining genomic findings with relevant clinical biomarker results.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle bg-gwinOffWhite">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinRed">08</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 bg-gwinRed text-gwinWhite">GWIN Core</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Personalised Report Preparation</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Clear, clinically responsible documentation structured for both patient understanding and physician review.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinBlack/40">09</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 border border-gwinBlack text-gwinBlack">Qualified Professional</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Genetic Counselling</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Discussion of inheritance patterns, variant limitations, and family screening considerations.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinBlack/40">10</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 border border-gwinBlack text-gwinBlack">Qualified Professional</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Qualified Physician Review</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Clinical correlation and preventive care guidance delivered by an appropriately qualified physician.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinBlack/40">11</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 border border-gwinBlack text-gwinBlack">Qualified Professional</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Dietitian Consultation</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Practical nutrition and lifestyle planning aligned with metabolic and preventive health findings.</p>
+          </div>
+          <div class="p-7 border-r border-b rule-black-subtle bg-gwinOffWhite">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl text-gwinRed">12</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] px-2 py-1 bg-gwinRed text-gwinWhite">GWIN Coordination</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-gwinBlack mb-2">Six-Monthly Follow-Up Assessment</h3>
+            <p class="text-xs text-gwinBlack/70 font-light leading-relaxed">Scheduled longitudinal review every six months, subject to the agreed programme scope.</p>
+          </div>
+        </div>
+
+        <!-- Longevity & Preventive Health Biomarkers Grid -->
+        <div class="bg-gwinOffWhite p-8 sm:p-12 border rule-black-subtle">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 pb-6 border-b rule-black-subtle">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.26em] text-gwinRed font-medium block mb-2">Preventive Biomarker Panel</span>
+              <h3 class="font-serif text-3xl sm:text-4xl font-medium text-gwinBlack">Longevity &amp; Preventive Health Assessment</h3>
+            </div>
+            <p class="text-xs text-gwinBlack/60 max-w-md font-light">
+              Coordinated through external diagnostic partners to complement genomic interpretation with current physiological context.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-5 text-sm text-gwinBlack mb-8">
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Complete Blood Count</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Fasting Glucose</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>HbA1c</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Lipid Profile</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Liver Function</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Kidney Function</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Thyroid Function</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Vitamin B12</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Vitamin D</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Iron Studies</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Inflammatory Markers</div>
+            <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed shrink-0"></span>Clinically Appropriate Markers</div>
+          </div>
+
+          <p class="text-[11px] text-gwinBlack/60 font-light pt-5 border-t rule-black-subtle">
+            Important Note: Individual blood biomarkers reflect current physiological status. They do not measure biological age or predict lifespan unless supported by an appropriately validated clinical method.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: HOW GWIN WORKS (7-STEP JOURNEY) ==================== -->
+    <section id="journey" class="bg-gwinBlack border-t rule-white-subtle py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-16">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-6 h-px bg-gwinRed"></span>
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gwinOffWhite/70">The Customer Journey</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-gwinWhite">
+            How GWIN Works
+          </h2>
+        </div>
+
+        <!-- 7-Step Editorial Numbered Timeline -->
+        <div class="divide-y rule-white-subtle border-y rule-white-subtle">
+          <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline group">
+            <span class="md:col-span-1 font-serif text-3xl text-gwinRed">01</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-gwinWhite">Sample Collection</h3>
+            <p class="md:col-span-5 text-sm text-gwinOffWhite/70 font-light">Blood sample collection and structured clinical information gathering.</p>
+            <span class="md:col-span-2 md:text-right text-[10px] uppercase tracking-[0.2em] text-gwinOffWhite/45">Intake</span>
+          </div>
+          <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-serif text-3xl text-gwinRed">02</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-gwinWhite">Comprehensive Health Assessment</h3>
+            <p class="md:col-span-5 text-sm text-gwinOffWhite/70 font-light">Coordination of the whole-body health checkup through qualified diagnostic partners.</p>
+            <span class="md:col-span-2 md:text-right text-[10px] uppercase tracking-[0.2em] text-gwinOffWhite/45">External Partner</span>
+          </div>
+          <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-serif text-3xl text-gwinRed">03</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-gwinWhite">Genetic Analysis</h3>
+            <p class="md:col-span-5 text-sm text-gwinOffWhite/70 font-light">DNA extraction and outsourced Whole Exome Sequencing.</p>
+            <span class="md:col-span-2 md:text-right text-[10px] uppercase tracking-[0.2em] text-gwinOffWhite/45">Sequencing Partner</span>
+          </div>
+          <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline bg-gwinCharcoal/60 -mx-4 px-4">
+            <span class="md:col-span-1 font-serif text-3xl text-gwinRed">04</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-gwinWhite">GWIN Interpretation</h3>
+            <p class="md:col-span-5 text-sm text-gwinOffWhite/80 font-light">Bioinformatics processing, annotation, quality assessment and clinical variant interpretation.</p>
+            <span class="md:col-span-2 md:text-right text-[10px] uppercase tracking-[0.2em] text-gwinRed font-medium">GWIN Core</span>
+          </div>
+          <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-serif text-3xl text-gwinRed">05</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-gwinWhite">Clinical Review</h3>
+            <p class="md:col-span-5 text-sm text-gwinOffWhite/70 font-light">Report review and consultation involving appropriately qualified healthcare professionals.</p>
+            <span class="md:col-span-2 md:text-right text-[10px] uppercase tracking-[0.2em] text-gwinOffWhite/45">Clinical Team</span>
+          </div>
+          <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-serif text-3xl text-gwinRed">06</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-gwinWhite">Personalised Health Guidance</h3>
+            <p class="md:col-span-5 text-sm text-gwinOffWhite/70 font-light">Genetic counselling, physician consultation and dietitian guidance tailored to your context.</p>
+            <span class="md:col-span-2 md:text-right text-[10px] uppercase tracking-[0.2em] text-gwinOffWhite/45">Consultations</span>
+          </div>
+          <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-serif text-3xl text-gwinRed">07</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-gwinWhite">Continuous Follow-up</h3>
+            <p class="md:col-span-5 text-sm text-gwinOffWhite/70 font-light">Scheduled follow-up every six months, subject to the agreed programme.</p>
+            <span class="md:col-span-2 md:text-right text-[10px] uppercase tracking-[0.2em] text-gwinRed font-medium">Every 6 Months</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: ABOUT US ==================== -->
+    <section id="about" class="bg-gwinCharcoal border-t rule-white-subtle py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Left: Philosophy & Brand Name Meaning -->
+          <div class="lg:col-span-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-6 h-px bg-gwinRed"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-gwinOffWhite/70">About GWIN Labs</span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-gwinWhite mb-8">
+              Gene Whirlpool Interpretation Network
+            </h2>
+
+            <blockquote class="border-l-2 border-gwinRed pl-6 py-2 mb-8">
+              <p class="font-serif italic text-2xl sm:text-3xl leading-snug text-gwinWhite font-normal">
+                “Genetic information is complex. Its interpretation requires the convergence of bioinformatics, clinical genetics, scientific evidence and individual health context.”
+              </p>
+            </blockquote>
+
+            <p class="text-sm sm:text-base text-gwinOffWhite/75 font-light leading-relaxed mb-6">
+              The <strong class="text-gwinWhite font-medium">Gene Whirlpool Interpretation Network</strong> was conceived around a single scientific truth: raw sequencing data holds limited value until it is systematically distilled. Like a whirlpool drawing disparate currents into one focused center, GWIN brings together genomic data, clinical literature, bioinformatics rigor, and individual health history to deliver meaningful preventive insights.
+            </p>
+            <p class="text-sm sm:text-base text-gwinOffWhite/75 font-light leading-relaxed">
+              <strong class="text-gwinWhite font-medium">Our Mission:</strong> To make comprehensive genomic interpretation and personalised preventive healthcare more accessible through scientific analysis, responsible clinical interpretation and continued health guidance.
+            </p>
+          </div>
+
+          <!-- Right: 7 Scientific Pillars -->
+          <div class="lg:col-span-6 border-t rule-white-subtle">
+            <div class="py-5 border-b rule-white-subtle flex items-start gap-5">
+              <span class="font-serif text-xl text-gwinRed pt-0.5">I.</span>
+              <div>
+                <h3 class="text-sm uppercase tracking-[0.18em] text-gwinWhite font-medium mb-1">Genomics &amp; Bioinformatics</h3>
+                <p class="text-xs text-gwinOffWhite/65 font-light">Structured computational pipelines engineered for reproducible variant processing.</p>
+              </div>
+            </div>
+            <div class="py-5 border-b rule-white-subtle flex items-start gap-5">
+              <span class="font-serif text-xl text-gwinRed pt-0.5">II.</span>
+              <div>
+                <h3 class="text-sm uppercase tracking-[0.18em] text-gwinWhite font-medium mb-1">Whole Exome Sequencing Analysis</h3>
+                <p class="text-xs text-gwinOffWhite/65 font-light">Targeted evaluation of protein-coding regions where a substantial proportion of known disease-associated variants reside.</p>
+              </div>
+            </div>
+            <div class="py-5 border-b rule-white-subtle flex items-start gap-5">
+              <span class="font-serif text-xl text-gwinRed pt-0.5">III.</span>
+              <div>
+                <h3 class="text-sm uppercase tracking-[0.18em] text-gwinWhite font-medium mb-1">ACMG/AMP-Based Variant Interpretation</h3>
+                <p class="text-xs text-gwinOffWhite/65 font-light">Standardised evidence classification ensuring Variants of Uncertain Significance (VUS) are clearly distinguished from pathogenic findings.</p>
+              </div>
+            </div>
+            <div class="py-5 border-b rule-white-subtle flex items-start gap-5">
+              <span class="font-serif text-xl text-gwinRed pt-0.5">IV.</span>
+              <div>
+                <h3 class="text-sm uppercase tracking-[0.18em] text-gwinWhite font-medium mb-1">Scientific Benchmarking &amp; Validation</h3>
+                <p class="text-xs text-gwinOffWhite/65 font-light">Commitment to transparent methodologies, quality metrics, and ongoing scientific evaluation.</p>
+              </div>
+            </div>
+            <div class="py-5 border-b rule-white-subtle flex items-start gap-5">
+              <span class="font-serif text-xl text-gwinRed pt-0.5">V.</span>
+              <div>
+                <h3 class="text-sm uppercase tracking-[0.18em] text-gwinWhite font-medium mb-1">Personalised Preventive Healthcare</h3>
+                <p class="text-xs text-gwinOffWhite/65 font-light">Framing genetic risk alongside lifestyle, family history, and clinical biomarkers rather than isolated probabilities.</p>
+              </div>
+            </div>
+            <div class="py-5 border-b rule-white-subtle flex items-start gap-5">
+              <span class="font-serif text-xl text-gwinRed pt-0.5">VI.</span>
+              <div>
+                <h3 class="text-sm uppercase tracking-[0.18em] text-gwinWhite font-medium mb-1">Longevity-Focused Health Assessment</h3>
+                <p class="text-xs text-gwinOffWhite/65 font-light">Longitudinal monitoring aimed at supporting informed health decisions over time.</p>
+              </div>
+            </div>
+            <div class="py-5 border-b rule-white-subtle flex items-start gap-5">
+              <span class="font-serif text-xl text-gwinRed pt-0.5">VII.</span>
+              <div>
+                <h3 class="text-sm uppercase tracking-[0.18em] text-gwinWhite font-medium mb-1">Collaboration with Qualified Professionals</h3>
+                <p class="text-xs text-gwinOffWhite/65 font-light">Working closely with external diagnostic laboratories, sequencing providers, physicians, genetic counsellors, and dietitians.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: CONTACT US ==================== -->
+    <section id="contact" class="bg-gwinBlack border-t rule-white-subtle py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+          
+          <!-- Left Column: Company Details & Placeholders -->
+          <div class="lg:col-span-5">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-6 h-px bg-gwinRed"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-gwinOffWhite/70">Get In Touch</span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-gwinWhite mb-6">
+              Contact GWIN
+            </h2>
+            <p class="text-sm text-gwinOffWhite/70 font-light leading-relaxed mb-10">
+              For enquiries regarding our integrated preventive health programme, diagnostic or institutional collaborations, or general information, please reach out to our team.
+            </p>
+
+            <div class="space-y-7 border-t rule-white-subtle pt-8 text-sm">
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-1.5">Company</span>
+                <p class="text-gwinWhite font-medium">GWIN Labs Private Limited</p>
+                <p class="text-xs text-gwinOffWhite/55 font-light mt-0.5">Gene Whirlpool Interpretation Network</p>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-1.5">Email</span>
+                <p class="text-gwinOffWhite/90 font-light">enquiries@gwinlabs.com <span class="text-[10px] text-gwinOffWhite/40 uppercase tracking-wider ml-1">[Placeholder]</span></p>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-1.5">Telephone</span>
+                <p class="text-gwinOffWhite/90 font-light">+91 [Placeholder]</p>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-1.5">Registered Office Address</span>
+                <p class="text-gwinOffWhite/90 font-light">[Registered Address Placeholder]</p>
+              </div>
+              <div class="pt-4 border-t rule-white-subtle grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <span class="block text-gwinWhite uppercase tracking-[0.16em] mb-1">Patient Enquiries</span>
+                  <p class="text-gwinOffWhite/60 font-light">Programme overview, scheduling &amp; general questions.</p>
+                </div>
+                <div>
+                  <span class="block text-gwinWhite uppercase tracking-[0.16em] mb-1">Partnerships</span>
+                  <p class="text-gwinOffWhite/60 font-light">Diagnostic labs, sequencing providers &amp; clinicians.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Functional Validated Contact Form -->
+          <div class="lg:col-span-7 bg-gwinCharcoal border rule-white-subtle p-7 sm:p-10">
+            <h3 class="font-serif text-2xl sm:text-3xl text-gwinWhite mb-2">Submit an Enquiry</h3>
+            <p class="text-xs text-gwinRed font-medium mb-7 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-gwinRed inline-block shrink-0"></span>
+              Please do not submit sensitive genetic, clinical, or medical information through this website contact form.
+            </p>
+
+            <form id="contact-form" novalidate class="space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="cf-name" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Full Name *</label>
+                  <input id="cf-name" name="name" type="text" required placeholder="Your full name"
+                    class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors" />
+                </div>
+                <div>
+                  <label for="cf-email" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Email Address *</label>
+                  <input id="cf-email" name="email" type="email" required placeholder="name@example.com"
+                    class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="cf-phone" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Phone Number</label>
+                  <input id="cf-phone" name="phone" type="tel" placeholder="+91"
+                    class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors" />
+                </div>
+                <div>
+                  <label for="cf-type" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Enquiry Type *</label>
+                  <select id="cf-type" name="enquiry_type" required
+                    class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors">
+                    <option value="Patient/Customer Enquiry">Patient / Customer Enquiry</option>
+                    <option value="Partnership Enquiry">Partnership Enquiry</option>
+                    <option value="General Enquiry">General Enquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="cf-message" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Message *</label>
+                <textarea id="cf-message" name="message" rows="4" required placeholder="How may we assist you? (Avoid sharing medical or genetic records.)"
+                  class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors resize-none"></textarea>
+              </div>
+
+              <p id="form-error" class="hidden text-xs text-gwinRed border border-gwinRed/50 bg-gwinRed/10 px-4 py-3"></p>
+
+              <div id="form-success" class="hidden border border-gwinWhite/30 bg-gwinBlack px-5 py-5">
+                <p class="font-serif text-xl text-gwinWhite mb-1">Enquiry Received</p>
+                <p class="text-xs text-gwinOffWhite/75 font-light leading-relaxed">
+                  Thank you for contacting GWIN Labs Private Limited. This demonstration confirmation is ready to be connected to a GitHub Pages–compatible form endpoint (such as Formspree or Web3Forms).
+                </p>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-10 py-4 bg-gwinRed hover:bg-gwinRedDark text-gwinWhite text-xs uppercase tracking-[0.22em] font-medium transition-colors duration-200">
+                Send Enquiry
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><span>Gwin Labs · Prevention with Precision</span><span>For informational purposes. Consult a qualified healthcare professional for medical advice.</span></footer>
-  <dialog id="booking"><form id="booking-form"><button type="button" class="close" aria-label="Close">×</button><div class="eyebrow"><span class="rule"></span> CONSULTATION REQUEST</div><h2>Book a consultation</h2><p>Request a pre-test counseling appointment. This website demo stores requests on this device only.</p><label>Full name<input name="name" required autocomplete="name"></label><label>Email address<input name="email" type="email" required autocomplete="email"></label><label>Consultation format<select name="format"><option>Video call</option><option>Phone call</option></select></label><label>Collection preference<select name="collection"><option>Home collection</option><option>Clinic collection</option><option>Decide later</option></select></label><label>Preferred date<input name="date" type="date" required></label><label class="check"><input type="checkbox" required> I agree to save this request on this device.</label><button class="button primary" type="submit">Save request →</button><p id="booking-result" role="status"></p></form></dialog>
-  <dialog id="detail"><button type="button" class="close" aria-label="Close">×</button><div class="eyebrow"><span class="rule"></span> SERVICE DETAILS</div><h2 id="detail-title"></h2><p id="detail-copy"></p><button class="button primary" data-book>Book a consultation ↗</button></dialog>
-  <script src="script.js"></script><script src="anatomy.js"></script>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-gwinBlack border-t rule-white-subtle pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b rule-white-subtle">
+        
+        <!-- Logo & Tagline -->
+        <div class="md:col-span-5">
+          <div class="mb-3">
+            <svg viewBox="0 0 186 44" class="h-8 w-auto" role="img" aria-label="GWIN Labs Footer Logo">
+              <text x="0" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">G</text>
+              <text x="42" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">W</text>
+              <g transform="translate(106, 2)">
+                <circle cx="12" cy="11" r="10.5" fill="none" stroke="#B3001B" stroke-width="1.3"/>
+                <path d="M12 0.8 A7.8 7.8 0 0 1 19.5 11 A5.5 5.5 0 0 1 9 14.5 A3.5 3.5 0 0 1 12.2 8.2 A2 2 0 0 1 14 10.5" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round"/>
+                <path d="M9.5 20.5 C9.5 24, 14.5 24.5, 14.5 28 C14.5 31.5, 9.5 32, 9.5 35.5" fill="none" stroke="#FFFFFF" stroke-width="1.45" stroke-linecap="round"/>
+                <path d="M14.5 20.5 C14.5 24, 9.5 24.5, 9.5 28 C9.5 31.5, 14.5 32, 14.5 35.5" fill="none" stroke="#B3001B" stroke-width="1.45" stroke-linecap="round"/>
+                <line x1="5" y1="36.5" x2="19" y2="36.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="square"/>
+              </g>
+              <text x="142" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">N</text>
+            </svg>
+          </div>
+          <p class="text-[10px] uppercase tracking-[0.32em] text-gwinOffWhite/80 font-medium mb-4">Prevention With Precision</p>
+          <p class="text-xs text-gwinOffWhite/55 font-light max-w-sm leading-relaxed">
+            GWIN Labs Private Limited — Gene Whirlpool Interpretation Network. Genomic interpretation, preventive healthcare, and longevity assessment.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h4 class="text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-xs text-gwinOffWhite/75">
+            <li><a href="#home" class="hover:text-gwinWhite transition-colors">Home</a></li>
+            <li><a href="#anatomy" class="hover:text-gwinWhite transition-colors">Interactive Anatomy</a></li>
+            <li><a href="#programme" class="hover:text-gwinWhite transition-colors">Health Programme</a></li>
+            <li><a href="#about" class="hover:text-gwinWhite transition-colors">About Us</a></li>
+            <li><a href="#contact" class="hover:text-gwinWhite transition-colors">Contact Us</a></li>
+            <li>
+              <button id="open-brand-modal" class="hover:text-gwinRed text-gwinWhite underline underline-offset-4 decoration-gwinRed transition-colors mt-1">
+                Brand Assets &amp; Logo System
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Scientific & Regulatory Disclaimer -->
+        <div class="md:col-span-4">
+          <h4 class="text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-4">Clinical &amp; Regulatory Responsibility</h4>
+          <p class="text-[11px] text-gwinOffWhite/50 font-light leading-relaxed">
+            All content on this website is educational and informational. A pathogenic variant or genetic predisposition does not establish a current clinical diagnosis. WES does not detect every genetic condition or variant type, and a negative result does not exclude inherited disease. VUS findings are not confirmed disease-causing findings. All clinical recommendations must involve appropriately qualified healthcare professionals.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-gwinOffWhite/45 font-light">
+        <p>&copy; <span id="year">2026</span> GWIN Labs Private Limited. All rights reserved.</p>
+        <p class="uppercase tracking-[0.22em]">Prevention With Precision</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BRAND ASSETS & LOGO SYSTEM MODAL ==================== -->
+  <div id="brand-modal" class="hidden fixed inset-0 z-50 bg-gwinBlack/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="brand-modal-title">
+    <div class="bg-gwinCharcoal border rule-white-subtle max-w-4xl w-full p-6 sm:p-10 relative my-8">
+      <div class="flex items-start justify-between gap-4 pb-6 border-b rule-white-subtle mb-8">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-gwinRed block mb-1">Identity System</span>
+          <h3 id="brand-modal-title" class="font-serif text-3xl text-gwinWhite">GWIN Brand Assets &amp; Logo System</h3>
+        </div>
+        <button id="close-brand-modal" class="p-2 text-gwinOffWhite/70 hover:text-gwinWhite border rule-white-subtle transition-colors" aria-label="Close Brand Assets Modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 1. Primary Horizontal Logo -->
+        <div class="bg-gwinBlack border rule-white-subtle p-6 flex flex-col items-center justify-center min-h-[160px]">
+          <svg viewBox="0 0 186 44" class="h-10 w-auto mb-2">
+            <text x="0" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">G</text>
+            <text x="42" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">W</text>
+            <g transform="translate(106, 2)">
+              <circle cx="12" cy="11" r="10.5" fill="none" stroke="#B3001B" stroke-width="1.3"/>
+              <path d="M12 0.8 A7.8 7.8 0 0 1 19.5 11 A5.5 5.5 0 0 1 9 14.5 A3.5 3.5 0 0 1 12.2 8.2 A2 2 0 0 1 14 10.5" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round"/>
+              <path d="M9.5 20.5 C9.5 24, 14.5 24.5, 14.5 28 C14.5 31.5, 9.5 32, 9.5 35.5" fill="none" stroke="#FFFFFF" stroke-width="1.45" stroke-linecap="round"/>
+              <path d="M14.5 20.5 C14.5 24, 9.5 24.5, 9.5 28 C9.5 31.5, 14.5 32, 14.5 35.5" fill="none" stroke="#B3001B" stroke-width="1.45" stroke-linecap="round"/>
+              <line x1="5" y1="36.5" x2="19" y2="36.5" stroke="#FFFFFF" stroke-width="1.4"/>
+            </g>
+            <text x="142" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">N</text>
+          </svg>
+          <span class="text-[8.5px] uppercase tracking-[0.3em] text-gwinOffWhite/75 mb-4">Prevention With Precision</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gwinOffWhite/45">01. Primary Horizontal Logo</span>
+        </div>
+
+        <!-- 2. Standalone Emblem -->
+        <div class="bg-gwinBlack border rule-white-subtle p-6 flex flex-col items-center justify-center min-h-[160px]">
+          <svg viewBox="0 0 40 44" class="h-14 w-auto mb-4">
+            <g transform="translate(8, 2)">
+              <circle cx="12" cy="11" r="10.5" fill="none" stroke="#B3001B" stroke-width="1.4"/>
+              <path d="M12 0.8 A7.8 7.8 0 0 1 19.5 11 A5.5 5.5 0 0 1 9 14.5 A3.5 3.5 0 0 1 12.2 8.2 A2 2 0 0 1 14 10.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M9.5 20.5 C9.5 24, 14.5 24.5, 14.5 28 C14.5 31.5, 9.5 32, 9.5 35.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M14.5 20.5 C14.5 24, 9.5 24.5, 9.5 28 C9.5 31.5, 14.5 32, 14.5 35.5" fill="none" stroke="#B3001B" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="5" y1="36.5" x2="19" y2="36.5" stroke="#FFFFFF" stroke-width="1.4"/>
+            </g>
+          </svg>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gwinOffWhite/45">02. Standalone DNA–Whirlpool Emblem</span>
+        </div>
+
+        <!-- 3. Black & White Variant (On Pure White) -->
+        <div class="bg-gwinWhite border rule-black-subtle p-6 flex flex-col items-center justify-center min-h-[160px]">
+          <svg viewBox="0 0 186 44" class="h-10 w-auto mb-2">
+            <text x="0" y="34" fill="#060607" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">G</text>
+            <text x="42" y="34" fill="#060607" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">W</text>
+            <g transform="translate(106, 2)">
+              <circle cx="12" cy="11" r="10.5" fill="none" stroke="#060607" stroke-width="1.3"/>
+              <path d="M12 0.8 A7.8 7.8 0 0 1 19.5 11 A5.5 5.5 0 0 1 9 14.5 A3.5 3.5 0 0 1 12.2 8.2 A2 2 0 0 1 14 10.5" fill="none" stroke="#060607" stroke-width="1.35" stroke-linecap="round"/>
+              <path d="M9.5 20.5 C9.5 24, 14.5 24.5, 14.5 28 C14.5 31.5, 9.5 32, 9.5 35.5" fill="none" stroke="#060607" stroke-width="1.45" stroke-linecap="round"/>
+              <path d="M14.5 20.5 C14.5 24, 9.5 24.5, 9.5 28 C9.5 31.5, 14.5 32, 14.5 35.5" fill="none" stroke="#060607" stroke-width="1.45" stroke-linecap="round" stroke-dasharray="1.5 1"/>
+              <line x1="5" y1="36.5" x2="19" y2="36.5" stroke="#060607" stroke-width="1.4"/>
+            </g>
+            <text x="142" y="34" fill="#060607" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">N</text>
+          </svg>
+          <span class="text-[8.5px] uppercase tracking-[0.3em] text-gwinBlack/75 mb-4">Prevention With Precision</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gwinBlack/50">03. Monochrome Black-and-White</span>
+        </div>
+
+        <!-- 4. Red & White Variant -->
+        <div class="bg-gwinRed border border-gwinRed p-6 flex flex-col items-center justify-center min-h-[160px]">
+          <svg viewBox="0 0 186 44" class="h-10 w-auto mb-2">
+            <text x="0" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">G</text>
+            <text x="42" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">W</text>
+            <g transform="translate(106, 2)">
+              <circle cx="12" cy="11" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+              <path d="M12 0.8 A7.8 7.8 0 0 1 19.5 11 A5.5 5.5 0 0 1 9 14.5 A3.5 3.5 0 0 1 12.2 8.2 A2 2 0 0 1 14 10.5" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round"/>
+              <path d="M9.5 20.5 C9.5 24, 14.5 24.5, 14.5 28 C14.5 31.5, 9.5 32, 9.5 35.5" fill="none" stroke="#FFFFFF" stroke-width="1.45" stroke-linecap="round"/>
+              <path d="M14.5 20.5 C14.5 24, 9.5 24.5, 9.5 28 C9.5 31.5, 14.5 32, 14.5 35.5" fill="none" stroke="#FFFFFF" stroke-width="1.45" stroke-linecap="round" opacity="0.65"/>
+              <line x1="5" y1="36.5" x2="19" y2="36.5" stroke="#FFFFFF" stroke-width="1.4"/>
+            </g>
+            <text x="142" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">N</text>
+          </svg>
+          <span class="text-[8.5px] uppercase tracking-[0.3em] text-gwinWhite/90 mb-4">Prevention With Precision</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gwinWhite/75">04. Red-and-White Signature</span>
+        </div>
+      </div>
+
+      <!-- 5. Favicon Preview Row -->
+      <div class="mt-6 bg-gwinBlack border rule-white-subtle p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-gwinBlack border rule-white-subtle flex items-center justify-center">
+            <svg viewBox="0 0 40 44" class="h-7 w-7">
+              <g transform="translate(8, 2)">
+                <circle cx="12" cy="11" r="10.5" fill="none" stroke="#B3001B" stroke-width="1.8"/>
+                <path d="M12 0.8 A7.8 7.8 0 0 1 19.5 11 A5.5 5.5 0 0 1 9 14.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M9.5 20.5 C9.5 24, 14.5 24.5, 14.5 28 C14.5 31.5, 9.5 32, 9.5 35.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M14.5 20.5 C14.5 24, 9.5 24.5, 9.5 28 C9.5 31.5, 14.5 32, 14.5 35.5" fill="none" stroke="#B3001B" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-gwinWhite">05. Browser Favicon Preview</span>
+            <span class="text-xs text-gwinOffWhite/55 font-light">Embedded inline SVG favicon active in browser tab</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em]">
+          <span class="w-4 h-4 bg-gwinRed inline-block" title="#B3001B"></span>
+          <span class="w-4 h-4 bg-gwinBlack border rule-white-subtle inline-block" title="#060607"></span>
+          <span class="w-4 h-4 bg-gwinWhite inline-block" title="#FFFFFF"></span>
+          <span class="text-gwinOffWhite/55 ml-1">Strict 3-Colour Palette</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- 1. Interactive 9 Organ Systems Data ----------
+    const ORGAN_SYSTEMS = [
+      {
+        id: 'nervous',
+        index: 'SYSTEM 01',
+        name: 'Brain & Nervous System',
+        substructures: 'Brain · Spinal Cord · Peripheral Nerves',
+        wesBadge: 'WES Utility: Established (Selected Disorders)',
+        filterCategory: 'Neurological',
+        relevance: 'Coding variants across neurological genes can contribute to hereditary neuropathies, epilepsies, ataxias, and neurodegenerative phenotypes. Repeat-expansion disorders generally require specialized testing outside standard WES.',
+        conditions: [
+          'Hereditary ataxias',
+          'Charcot–Marie–Tooth disease',
+          'Hereditary spastic paraplegia',
+          'Epilepsy-associated genetic disorders',
+          'Huntington-like hereditary disorders'
+        ],
+        genes: ['PMP22', 'MFN2', 'SCN1A', 'SPAST', 'ATXN1'],
+      },
+      {
+        id: 'cardiovascular',
+        index: 'SYSTEM 02',
+        name: 'Cardiovascular System',
+        substructures: 'Heart · Blood Vessels',
+        wesBadge: 'WES Utility: Established',
+        filterCategory: 'Cardiovascular',
+        relevance: 'Inherited structural, electrical, and lipid-metabolism variants can elevate risk for cardiomyopathies, arrhythmias, and premature coronary disease. Early identification supports targeted clinical surveillance.',
+        conditions: [
+          'Hypertrophic cardiomyopathy',
+          'Dilated cardiomyopathy',
+          'Long QT syndrome',
+          'Familial hypercholesterolaemia',
+          'Inherited arrhythmia syndromes'
+        ],
+        genes: ['MYBPC3', 'MYH7', 'LDLR', 'APOB', 'KCNQ1', 'SCN5A'],
+      },
+      {
+        id: 'respiratory',
+        index: 'SYSTEM 03',
+        name: 'Respiratory System',
+        substructures: 'Lungs · Airways',
+        wesBadge: 'WES Utility: Established / Variable',
+        filterCategory: 'Inherited respiratory',
+        relevance: 'Monogenic respiratory conditions such as cystic fibrosis and alpha-1 antitrypsin deficiency have well-defined genetic causes. Acquired lung diseases are not generally identifiable through inherited-variant WES.',
+        conditions: [
+          'Cystic fibrosis',
+          'Alpha-1 antitrypsin deficiency',
+          'Primary ciliary dyskinesia',
+          'Inherited pulmonary fibrosis susceptibility'
+        ],
+        genes: ['CFTR', 'SERPINA1', 'DNAH5'],
+      },
+      {
+        id: 'digestive',
+        index: 'SYSTEM 04',
+        name: 'Digestive System',
+        substructures: 'Liver · Pancreas · Stomach · Intestines',
+        wesBadge: 'WES Utility: Established (Hereditary Syndromes)',
+        filterCategory: 'Hereditary cancers',
+        relevance: 'Hereditary gastrointestinal cancer syndromes and inherited metabolic liver conditions can be evaluated through coding-region analysis, alongside appropriate endoscopic and biochemical screening.',
+        conditions: [
+          'Lynch syndrome',
+          'Familial adenomatous polyposis (FAP)',
+          'Hereditary haemochromatosis',
+          'Wilson disease',
+          'Monogenic diabetes (MODY)'
+        ],
+        genes: ['MLH1', 'MSH2', 'APC', 'HFE', 'ATP7B', 'HNF1A'],
+      },
+      {
+        id: 'renal',
+        index: 'SYSTEM 05',
+        name: 'Renal & Urinary System',
+        substructures: 'Kidneys · Urinary System',
+        wesBadge: 'WES Utility: Established (Coverage-Dependent)',
+        filterCategory: 'Kidney',
+        relevance: 'Inherited cystic and glomerular kidney disorders may inform prognosis and family evaluation. Certain regions such as PKD1 pseudogene segments require careful sequencing coverage verification.',
+        conditions: [
+          'Autosomal dominant polycystic kidney disease',
+          'Alport syndrome',
+          'Hereditary nephrotic syndromes',
+          'Von Hippel–Lindau syndrome (renal risk)'
+        ],
+        genes: ['PKD1', 'PKD2', 'COL4A5', 'VHL'],
+      },
+      {
+        id: 'endocrine',
+        index: 'SYSTEM 06',
+        name: 'Endocrine System',
+        substructures: 'Thyroid · Adrenal Glands · Pancreas',
+        wesBadge: 'WES Utility: Established',
+        filterCategory: 'Endocrine',
+        relevance: 'Germline variants in endocrine tumor-suppressor and metabolic genes are associated with hereditary endocrine neoplasia syndromes and monogenic forms of diabetes.',
+        conditions: [
+          'Multiple endocrine neoplasia (MEN1 / MEN2)',
+          'Monogenic diabetes',
+          'Congenital hypothyroidism (monogenic forms)',
+          'Hereditary paraganglioma syndromes'
+        ],
+        genes: ['MEN1', 'RET', 'GCK', 'HNF4A', 'SDHB'],
+      },
+      {
+        id: 'musculoskeletal',
+        index: 'SYSTEM 07',
+        name: 'Musculoskeletal System',
+        substructures: 'Muscles · Bones · Connective Tissues',
+        wesBadge: 'WES Utility: Established (Variant-Type Dependent)',
+        filterCategory: 'Connective tissue',
+        relevance: 'Structural proteins in muscle, bone, and connective tissue are frequently evaluated in hereditary neuromuscular and connective tissue disorders. Large deletions in DMD or SMN1 may require dedicated assays.',
+        conditions: [
+          'Duchenne & Becker muscular dystrophy',
+          'Spinal muscular atrophy (SMA)',
+          'Marfan syndrome',
+          'Ehlers–Danlos syndromes',
+          'Osteogenesis imperfecta'
+        ],
+        genes: ['DMD', 'SMN1', 'FBN1', 'COL5A1', 'COL1A1'],
+      },
+      {
+        id: 'reproductive',
+        index: 'SYSTEM 08',
+        name: 'Reproductive System',
+        substructures: 'Male & Female Reproductive Organs',
+        wesBadge: 'WES Utility: Established',
+        filterCategory: 'Reproductive/developmental',
+        relevance: 'Germline cancer predisposition genes significantly influence lifetime risk of hereditary breast, ovarian, and prostate cancers, supporting informed screening and genetic counselling.',
+        conditions: [
+          'Hereditary breast & ovarian cancer predisposition',
+          'Li-Fraumeni syndrome',
+          'Inherited male infertility (selected monogenic causes)',
+          'Carrier status for autosomal recessive conditions'
+        ],
+        genes: ['BRCA1', 'BRCA2', 'PALB2', 'TP53', 'CFTR'],
+      },
+      {
+        id: 'sensory',
+        index: 'SYSTEM 09',
+        name: 'Eyes & Sensory Systems',
+        substructures: 'Retina · Optic Nerve · Hearing Structures',
+        wesBadge: 'WES Utility: Established',
+        filterCategory: 'Eye',
+        relevance: 'Inherited retinal dystrophies, hereditary retinoblastoma, and non-syndromic hearing loss exhibit substantial genetic heterogeneity where exome analysis can assist in clarifying etiology.',
+        conditions: [
+          'Inherited retinal disorders',
+          'Hereditary retinoblastoma',
+          'Congenital & hereditary hearing loss',
+          'Usher syndrome'
+        ],
+        genes: ['RB1', 'RHO', 'GJB2', 'USH2A'],
+      }
+    ];
+
+    // ---------- 2. Searchable Disease Directory Data ----------
+    const CONDITIONS_DIRECTORY = [
+      { name: 'Hereditary breast & ovarian cancer', category: 'Hereditary cancers', genes: 'BRCA1, BRCA2, PALB2', note: 'WES may identify pathogenic germline variants; negative results do not exclude all risk.' },
+      { name: 'Lynch syndrome', category: 'Hereditary cancers', genes: 'MLH1, MSH2, MSH6, PMS2', note: 'Established association; supports targeted surveillance.' },
+      { name: 'Familial adenomatous polyposis (FAP)', category: 'Hereditary cancers', genes: 'APC', note: 'WES can detect many coding variants; large deletions may require supplemental testing.' },
+      { name: 'Li-Fraumeni syndrome', category: 'Hereditary cancers', genes: 'TP53', note: 'Established high-penetrance cancer predisposition syndrome.' },
+      { name: 'Multiple endocrine neoplasia', category: 'Endocrine', genes: 'MEN1, RET', note: 'Established genetic association; requires clinical correlation.' },
+      { name: 'Hereditary retinoblastoma', category: 'Eye', genes: 'RB1', note: 'Germline RB1 assessment aids clinical screening.' },
+      { name: 'Von Hippel–Lindau syndrome', category: 'Kidney', genes: 'VHL', note: 'Established association with multi-organ tumor predisposition.' },
+      { name: 'Hypertrophic cardiomyopathy', category: 'Cardiovascular', genes: 'MYBPC3, MYH7, TNNT2', note: 'WES may assist in identifying sarcomeric gene variants.' },
+      { name: 'Dilated cardiomyopathy', category: 'Cardiovascular', genes: 'TTN, LMNA, BAG3', note: 'Variable penetrance; interpreted alongside cardiac imaging.' },
+      { name: 'Long QT syndrome', category: 'Cardiovascular', genes: 'KCNQ1, KCNH2, SCN5A', note: 'Established channelopathy; ECG correlation required.' },
+      { name: 'Familial hypercholesterolaemia', category: 'Cardiovascular', genes: 'LDLR, APOB, PCSK9', note: 'Supports lipid risk stratification and cascade family testing.' },
+      { name: 'Monogenic diabetes (MODY)', category: 'Metabolic', genes: 'GCK, HNF1A, HNF4A', note: 'Distinct from acquired Type 2 diabetes.' },
+      { name: 'Hereditary ataxias', category: 'Neurological', genes: 'ATXN1, FXN, SETX', note: 'Limited WES utility for repeat-expansion subtypes.' },
+      { name: 'Charcot–Marie–Tooth disease', category: 'Neurological', genes: 'PMP22, MFN2, GJB1', note: 'PMP22 duplication often requires dedicated copy-number assay.' },
+      { name: 'Hereditary spastic paraplegia', category: 'Neurological', genes: 'SPAST, ATL1', note: 'WES assists across heterogeneous coding causes.' },
+      { name: 'Duchenne & Becker muscular dystrophy', category: 'Neuromuscular', genes: 'DMD', note: 'Large exon deletions/duplications may require MLPA or specialized CNV analysis.' },
+      { name: 'Spinal muscular atrophy (SMA)', category: 'Neuromuscular', genes: 'SMN1', note: 'Limited standard WES utility due to high SMN1/SMN2 homology.' },
+      { name: 'Epilepsy-associated genetic disorders', category: 'Neurological', genes: 'SCN1A, KCNQ2, STXBP1', note: 'WES may assist in selected early-onset or familial cases.' },
+      { name: 'Marfan syndrome', category: 'Connective tissue', genes: 'FBN1', note: 'Established connective tissue disorder; clinical criteria apply.' },
+      { name: 'Ehlers–Danlos syndromes', category: 'Connective tissue', genes: 'COL5A1, COL3A1', note: 'Hypermobile subtype lacks a confirmed single-gene test.' },
+      { name: 'Polycystic kidney disease', category: 'Kidney', genes: 'PKD1, PKD2', note: 'PKD1 pseudogene regions require careful coverage validation.' },
+      { name: 'Inherited retinal disorders', category: 'Eye', genes: 'RHO, RPGR, USH2A', note: 'Broad genetic heterogeneity suited to exome-based panels.' },
+      { name: 'Hereditary hearing loss', category: 'Hearing', genes: 'GJB2, SLC26A4', note: 'WES may assist in identifying non-syndromic causes.' },
+      { name: 'Wilson disease', category: 'Liver', genes: 'ATP7B', note: 'Established autosomal recessive copper metabolism disorder.' },
+      { name: 'Thalassaemia', category: 'Haematological', genes: 'HBB, HBA1, HBA2', note: 'Deletional alpha-thalassaemia may require gap-PCR/MLPA.' },
+      { name: 'Cystic fibrosis', category: 'Inherited respiratory', genes: 'CFTR', note: 'Established autosomal recessive disorder.' },
+      { name: 'Osteogenesis imperfecta', category: 'Skeletal', genes: 'COL1A1, COL1A2', note: 'Established skeletal collagen disorder.' },
+      { name: 'Inborn errors of metabolism', category: 'Metabolic', genes: 'PAH, GAA, GLA', note: 'Biochemical confirmation remains essential.' },
+      { name: 'Primary immunodeficiencies', category: 'Immunological', genes: 'BTK, IL2RG, STAT3', note: 'Evaluated alongside clinical immune profiling.' },
+      { name: 'Carrier status / developmental conditions', category: 'Reproductive/developmental', genes: 'CFTR, SMN1, FMR1', note: 'Repeat expansions (e.g. FMR1) require dedicated testing.' }
+    ];
+
+    const ALL_CATEGORIES = ['All', ...new Set(CONDITIONS_DIRECTORY.map(c => c.category))];
+
+    // ---------- 3. DOM Initialization ----------
+    let activeOrganId = 'cardiovascular';
+    let activeCategory = 'All';
+    let searchQuery = '';
+
+    const desktopListEl = document.getElementById('desktop-organ-list');
+    const mobilePillsEl = document.getElementById('mobile-organ-pills');
+    const detailPanel = document.getElementById('organ-detail-panel');
+
+    function renderOrganSelectors() {
+      desktopListEl.innerHTML = ORGAN_SYSTEMS.map(sys => `
+        <button data-organ="${sys.id}" class="organ-btn text-left py-4 px-3 border-b rule-white-subtle transition-all flex items-center justify-between gap-2 ${sys.id === activeOrganId ? 'bg-gwinBlack border-l-2 border-l-gwinRed text-gwinWhite' : 'text-gwinOffWhite/60 hover:text-gwinWhite'}">
+          <span class="text-xs uppercase tracking-[0.16em] font-medium">${sys.name}</span>
+          <span class="text-[10px] font-serif ${sys.id === activeOrganId ? 'text-gwinRed' : 'text-gwinOffWhite/30'}">${sys.index.replace('SYSTEM ', '')}</span>
+        </button>
+      `).join('');
+
+      mobilePillsEl.innerHTML = ORGAN_SYSTEMS.map(sys => `
+        <button data-organ="${sys.id}" class="organ-btn shrink-0 px-4 py-2 text-[11px] uppercase tracking-[0.18em] border transition-colors ${sys.id === activeOrganId ? 'bg-gwinRed border-gwinRed text-gwinWhite' : 'bg-gwinBlack rule-white-subtle text-gwinOffWhite/70'}">
+          ${sys.name.split(' & ')[0]}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.organ-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectOrgan(btn.dataset.organ));
+      });
+    }
+
+    function selectOrgan(id) {
+      activeOrganId = id;
+      const sys = ORGAN_SYSTEMS.find(o => o.id === id);
+      if (!sys) return;
+
+      // Update SVG highlight classes
+      document.querySelectorAll('.organ-path').forEach(p => p.classList.remove('active'));
+      const activePath = document.getElementById(`path-${id}`);
+      if (activePath) activePath.classList.add('active');
+
+      document.querySelectorAll('.organ-node').forEach(n => {
+        n.classList.toggle('active', n.dataset.organ === id);
+      });
+
+      // Smoothly update panel text
+      detailPanel.style.opacity = '0.4';
+      setTimeout(() => {
+        document.getElementById('detail-index').textContent = sys.index;
+        document.getElementById('detail-wes-badge').textContent = sys.wesBadge;
+        document.getElementById('detail-title').textContent = sys.name;
+        document.getElementById('detail-substructures').textContent = sys.substructures;
+        document.getElementById('detail-relevance').textContent = sys.relevance;
+
+        document.getElementById('detail-conditions').innerHTML = sys.conditions
+          .map(c => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 bg-gwinRed mt-1.5 shrink-0"></span><span>${c}</span></li>`)
+          .join('');
+
+        document.getElementById('detail-genes').innerHTML = sys.genes
+          .map(g => `<span class="text-[11px] font-mono tracking-wider px-2.5 py-1 border rule-white-subtle text-gwinWhite bg-gwinCharcoal">${g}</span>`)
+          .join('');
+
+        detailPanel.style.opacity = '1';
+      }, 120);
+
+      renderOrganSelectors();
+    }
+
+    // Bind SVG organ hotspots (hover + click)
+    document.querySelectorAll('.organ-node').forEach(node => {
+      node.addEventListener('click', () => selectOrgan(node.dataset.organ));
+      node.addEventListener('mouseenter', () => selectOrgan(node.dataset.organ));
+    });
+
+    // "View System in Disease Explorer" button
+    document.getElementById('filter-directory-btn').addEventListener('click', () => {
+      const sys = ORGAN_SYSTEMS.find(o => o.id === activeOrganId);
+      if (sys && sys.filterCategory) {
+        activeCategory = sys.filterCategory;
+        renderCategoryFilters();
+        renderConditions();
+      }
+      document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ---------- 4. Disease Explorer Filtering ----------
+    const categoryFiltersEl = document.getElementById('category-filters');
+    const conditionGridEl = document.getElementById('condition-grid');
+    const noResultsEl = document.getElementById('no-results-msg');
+    const searchInputEl = document.getElementById('condition-search');
+
+    function renderCategoryFilters() {
+      categoryFiltersEl.innerHTML = ALL_CATEGORIES.map(cat => `
+        <button data-cat="${cat}" class="cat-pill px-3.5 py-1.5 text-[10px] uppercase tracking-[0.18em] border transition-colors ${activeCategory === cat ? 'bg-gwinRed border-gwinRed text-gwinWhite' : 'bg-transparent rule-white-subtle text-gwinOffWhite/65 hover:text-gwinWhite hover:border-gwinWhite'}">
+          ${cat}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryFilters();
+          renderConditions();
+        });
+      });
+    }
+
+    function renderConditions() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = CONDITIONS_DIRECTORY.filter(item => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchesSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.genes.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        conditionGridEl.innerHTML = '';
+        noResultsEl.classList.remove('hidden');
+        return;
+      }
+
+      noResultsEl.classList.add('hidden');
+      conditionGridEl.innerHTML = filtered.map(item => `
+        <article class="bg-gwinCharcoal border rule-white-subtle p-6 flex flex-col justify-between hover:border-gwinRed/70 transition-colors">
+          <div>
+            <span class="block text-[9.5px] uppercase tracking-[0.22em] text-gwinRed mb-2">${item.category}</span>
+            <h3 class="font-serif text-2xl text-gwinWhite mb-3">${item.name}</h3>
+            <p class="text-[11px] font-mono text-gwinOffWhite/85 mb-4 pb-3 border-b rule-white-subtle">
+              <span class="text-gwinOffWhite/45 uppercase font-sans tracking-[0.16em] mr-2">Genes:</span>${item.genes}
+            </p>
+          </div>
+          <p class="text-xs text-gwinOffWhite/60 font-light leading-relaxed">${item.note}</p>
+        </article>
+      `).join('');
+    }
+
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderConditions();
+    });
+
+    // ---------- 5. Mobile Menu Toggle ----------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      hamIcon.classList.toggle('hidden', !isOpen);
+      closeIcon.classList.toggle('hidden', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ---------- 6. Brand Assets Modal ----------
+    const brandModal = document.getElementById('brand-modal');
+    document.getElementById('open-brand-modal').addEventListener('click', () => {
+      brandModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+    function closeBrandModal() {
+      brandModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('close-brand-modal').addEventListener('click', closeBrandModal);
+    brandModal.addEventListener('click', (e) => {
+      if (e.target === brandModal) closeBrandModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !brandModal.classList.contains('hidden')) closeBrandModal();
+    });
+
+    // ---------- 7. Contact Form Validation ----------
+    const contactForm = document.getElementById('contact-form');
+    const formError = document.getElementById('form-error');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+      formSuccess.classList.add('hidden');
+
+      const name = document.getElementById('cf-name').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !message) {
+        formError.textContent = 'Please complete all required fields (Name, Email, and Message).';
+        formError.classList.remove('hidden');
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        formError.textContent = 'Please enter a valid email address.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+    });
+
+    // ---------- 8. Active Navigation State on Scroll ----------
+    const navLinks = document.querySelectorAll('header nav .nav-link');
+    const sections = ['home', 'about', 'contact'].map(id => document.getElementById(id));
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 180;
+      let current = 'home';
+      sections.forEach(sec => {
+        if (sec && scrollPos >= sec.offsetTop) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    }, { passive: true });
+
+    // Initialize Views
+    document.getElementById('year').textContent = new Date().getFullYear();
+    selectOrgan('cardiovascular');
+    renderCategoryFilters();
+    renderConditions();
+  </script>
 </body>
 </html>
