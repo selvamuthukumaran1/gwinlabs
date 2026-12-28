@@ -384,116 +384,61 @@
             <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.24em] text-gwinOffWhite/40">FIG 01. — ANATOMICAL ATLAS</span>
             <span class="absolute bottom-4 right-4 text-[10px] uppercase tracking-[0.2em] text-gwinRed">HOVER / SELECT</span>
 
-            <svg id="anatomy-svg" viewBox="0 0 320 580" class="w-full max-w-[300px] sm:max-w-[320px] h-auto select-none" role="img" aria-label="Interactive human anatomy illustration">
-              <!-- Subtle ambient DNA arc behind figure -->
-              <path d="M55 90 C 15 220, 305 340, 265 490" fill="none" stroke="#FFFFFF" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.18"/>
-              <path d="M265 90 C 305 220, 15 340, 55 490" fill="none" stroke="#B3001B" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.28"/>
-
-              <!-- Refined Anatomical Silhouette Linework (Pure White) -->
-              <g id="silhouette" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
-                <!-- Head & Neck -->
-                <path d="M160 22 C180 22, 192 38, 192 58 C192 78, 180 96, 173 102 L173 118 C186 124, 212 132, 224 146 C236 160, 242 200, 248 250 L256 300 C258 310, 250 315, 245 308 L232 250 C226 218, 222 195, 214 176 L212 220 C212 255, 206 286, 214 316 C220 340, 218 370, 210 420 L204 520 C204 532, 210 540, 208 548 C202 554, 186 552, 182 544 L178 440 L166 340 C163 328, 157 328, 154 340 L142 440 L138 544 C134 552, 118 554, 112 548 C110 540, 116 532, 116 520 L110 420 C102 370, 100 340, 106 316 C114 286, 108 255, 108 220 L106 176 C98 195, 94 218, 88 250 L75 308 C70 315, 62 310, 64 300 L72 250 C78 200, 84 160, 96 146 C108 132, 134 124, 147 118 L147 102 C140 96, 128 78, 128 58 C128 38, 140 22, 160 22 Z"/>
-                <!-- Subtle centerline & ribs reference -->
-                <line x1="160" y1="118" x2="160" y2="295" stroke="rgba(255,255,255,0.12)" stroke-dasharray="2 4"/>
-              </g>
-
-              <!-- ORGAN PATHS (Highlighted in Deep Red when active) -->
-              <!-- 1. Brain & Nervous System -->
-              <g id="path-nervous" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
-                <ellipse cx="160" cy="48" rx="20" ry="16" />
-                <line x1="160" y1="64" x2="160" y2="270" stroke-width="1.4" stroke-dasharray="3 2"/>
-              </g>
-
-              <!-- 9. Eyes & Sensory Systems -->
-              <g id="path-sensory" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.08)" stroke-width="1">
-                <circle cx="148" cy="64" r="3.5" />
-                <circle cx="172" cy="64" r="3.5" />
-                <path d="M128 60 L124 68" stroke-width="1.4"/>
-                <path d="M192 60 L196 68" stroke-width="1.4"/>
-              </g>
-
-              <!-- 6. Endocrine System (Thyroid + Adrenals) -->
-              <g id="path-endocrine" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
-                <path d="M150 112 Q160 118 170 112 Q173 121 160 120 Q147 121 150 112 Z" />
-                <path d="M138 228 L146 225" stroke-width="1.5"/>
-                <path d="M182 228 L174 225" stroke-width="1.5"/>
-              </g>
-
-              <!-- 3. Respiratory System (Lungs) -->
-              <g id="path-respiratory" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
-                <path d="M154 146 C132 146, 122 164, 122 192 C122 206, 134 210, 152 204 Z" />
-                <path d="M166 146 C188 146, 198 164, 198 192 C198 206, 186 210, 168 204 Z" />
-              </g>
-
-              <!-- 2. Cardiovascular System (Heart) -->
-              <g id="path-cardiovascular" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.08)" stroke-width="1.1">
-                <path d="M160 166 C154 158, 144 166, 152 182 C158 194, 166 198, 170 192 C178 182, 174 162, 164 164 Z" />
-              </g>
-
-              <!-- 4. Digestive System (Liver, Stomach, Intestines) -->
-              <g id="path-digestive" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
-                <path d="M126 214 L158 214 C156 226, 142 230, 126 226 Z" />
-                <path d="M160 218 C178 218, 188 228, 182 240 C172 248, 158 242, 160 232 Z" />
-                <rect x="134" y="248" width="52" height="32" rx="10" />
-              </g>
-
-              <!-- 5. Renal & Urinary System (Kidneys) -->
-              <g id="path-renal" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
-                <ellipse cx="141" cy="238" rx="6" ry="10" />
-                <ellipse cx="179" cy="238" rx="6" ry="10" />
-              </g>
-
-              <!-- 8. Reproductive System -->
-              <g id="path-reproductive" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.06)" stroke-width="1">
-                <path d="M144 300 L176 300 L166 322 L154 322 Z" />
-              </g>
-
-              <!-- 7. Musculoskeletal System (Limbs / Femur & Spine lines) -->
-              <g id="path-musculoskeletal" class="organ-path" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.04)" stroke-width="1.4">
-                <line x1="126" y1="350" x2="122" y2="480" />
-                <line x1="194" y1="350" x2="198" y2="480" />
-                <line x1="88" y1="185" x2="72" y2="275" />
-                <line x1="232" y1="185" x2="248" y2="275" />
-              </g>
-
-              <!-- INTERACTIVE HOTSPOT NODES -->
-              <g class="organ-node" data-organ="nervous" transform="translate(160, 48)">
-                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
-                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
-              </g>
-              <g class="organ-node" data-organ="sensory" transform="translate(174, 64)">
-                <circle class="pulse-circle" r="9" fill="none" stroke="#B3001B" stroke-width="1.5"/>
-                <circle class="core-dot" r="4.5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
-              </g>
-              <g class="organ-node" data-organ="endocrine" transform="translate(160, 116)">
-                <circle class="pulse-circle" r="9" fill="none" stroke="#B3001B" stroke-width="1.5"/>
-                <circle class="core-dot" r="4.5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
-              </g>
-              <g class="organ-node" data-organ="cardiovascular" transform="translate(164, 178)">
-                <circle class="pulse-circle" r="11" fill="none" stroke="#B3001B" stroke-width="1.5"/>
-                <circle class="core-dot" r="5.5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
-              </g>
-              <g class="organ-node" data-organ="respiratory" transform="translate(136, 176)">
-                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
-                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
-              </g>
-              <g class="organ-node" data-organ="digestive" transform="translate(160, 260)">
-                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
-                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
-              </g>
-              <g class="organ-node" data-organ="renal" transform="translate(182, 238)">
-                <circle class="pulse-circle" r="9" fill="none" stroke="#B3001B" stroke-width="1.5"/>
-                <circle class="core-dot" r="4.5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
-              </g>
-              <g class="organ-node" data-organ="reproductive" transform="translate(160, 310)">
-                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
-                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
-              </g>
-              <g class="organ-node" data-organ="musculoskeletal" transform="translate(196, 415)">
-                <circle class="pulse-circle" r="10" fill="none" stroke="#B3001B" stroke-width="1.5"/>
-                <circle class="core-dot" r="5" fill="#FFFFFF" stroke="#060607" stroke-width="1.5"/>
-              </g>
-            </svg>
+            <svg id="anatomy-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 580" style="width:100%;max-width:360px;margin:22px auto;overflow:visible" role="group" aria-label="Interactive anatomical atlas">
+<defs>
+<radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="160" cy="280" r="135" gradientTransform="translate(0 -280) scale(1 2)"><stop stop-color="#151a20"/><stop offset=".72" stop-color="#303840"/><stop offset="1" stop-color="#67717a"/></radialGradient>
+<radialGradient id="tissue"><stop stop-color="#aebbc6"/><stop offset="1" stop-color="#48535c"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#72859a" stop-opacity=".17"/><stop offset="1" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+#anatomy-svg path{stroke-linejoin:round;stroke-linecap:round}
+#anatomy-svg .organ-path.active{stroke:#ff9097!important;fill:#c01736!important;filter:drop-shadow(0 0 5px #df163b99)}
+#anatomy-svg .organ-node{color:#b6bec7;outline:none}
+#anatomy-svg .organ-node:is(:hover,:focus-visible,.active){color:#ff5268}
+#anatomy-svg .organ-node:focus-visible .badge{stroke-width:3}
+</style>
+<ellipse cx="160" cy="270" rx="160" ry="300" fill="url(#halo)"/>
+<g stroke="#bfcbd6" stroke-width=".85" fill="url(#skin)"><path d="M160 14C177 14 186 26 184 48Q191 45 184 61L181 62L175 74L177 91Q182 97 210 103C228 104 233 118 233 138Q241 153 244 179L249 200C264 220 261 242 271 267L284 286Q286 296 276 286L282 312Q282 318 278 314L272 297L275 321Q273 326 270 320L265 299L266 321Q263 325 261 317L258 299L256 313Q252 317 252 311L254 284L259 270Q232 228 231 207L212 158Q193 205 203 234C222 288 217 329 205 381Q205 402 201 417C210 455 193 477 196 522L212 549Q214 557 190 556Q178 557 178 547L182 524Q176 491 172 462Q167 446 174 416C166 389 168 363 161 314L160 311"/><g transform="translate(320 0) scale(-1 1)"><path d="M160 14C177 14 186 26 184 48Q191 45 184 61L181 62L175 74L177 91Q182 97 210 103C228 104 233 118 233 138Q241 153 244 179L249 200C264 220 261 242 271 267L284 286Q286 296 276 286L282 312Q282 318 278 314L272 297L275 321Q273 326 270 320L265 299L266 321Q263 325 261 317L258 299L256 313Q252 317 252 311L254 284L259 270Q232 228 231 207L212 158Q193 205 203 234C222 288 217 329 205 381Q205 402 201 417C210 455 193 477 196 522L212 549Q214 557 190 556Q178 557 178 547L182 524Q176 491 172 462Q167 446 174 416C166 389 168 363 161 314L160 311"/></g></g>
+<g fill="none" stroke="#a4b6c7" stroke-width=".85" opacity=".56">
+<path d="M160 81Q170 81 175 74M179 43Q172 39 165 45M165 47L164 61 160 63M160 69L166 68M176 80L164 105Q184 111 206 109M211 111Q219 128 212 158M222 147L237 202L263 264M201 177L193 217L199 252L176 275M213 298Q188 331 188 389M166 329Q187 363 179 399Q187 420 197 399M198 423Q181 457 189 522M160 129Q190 109 197 136M160 139Q195 115 198 147M160 149Q198 122 198 159M160 159Q196 136 196 170M160 169Q193 151 194 181"/><g transform="translate(320 0) scale(-1 1)"><path d="M160 81Q170 81 175 74M179 43Q172 39 165 45M165 47L164 61 160 63M160 69L166 68M176 80L164 105Q184 111 206 109M211 111Q219 128 212 158M222 147L237 202L263 264M201 177L193 217L199 252L176 275M213 298Q188 331 188 389M166 329Q187 363 179 399Q187 420 197 399M198 423Q181 457 189 522M160 129Q190 109 197 136M160 139Q195 115 198 147M160 149Q198 122 198 159M160 159Q196 136 196 170M160 169Q193 151 194 181"/></g>
+<path stroke-width="4" stroke-dasharray="2 2" d="M160 84V265"/>
+</g><g class="organ-path" stroke="#d2dbe3" fill="url(#tissue)" stroke-width=".85" id="path-nervous"><path d="M160 48 Q155 52 150 48 C139 49 137 40 141 35 Q140 28 147 26 Q151 19 160 23Z M143 35q9 -6 11 0m-6 -9q0 6 6 4m-12 12q4 -5 9 -1t7 -3"/><g transform="translate(320 0) scale(-1 1)"><path d="M160 48 Q155 52 150 48 C139 49 137 40 141 35 Q140 28 147 26 Q151 19 160 23Z M143 35q9 -6 11 0m-6 -9q0 6 6 4m-12 12q4 -5 9 -1t7 -3"/></g></g><g class="organ-path" stroke="#d2dbe3" fill="url(#tissue)" stroke-width=".85" id="path-cardiovascular"><path d="M157 146 C151 137 161 130 165 137 C166 120 181 128 176 141 C190 144 182 163 179 171 Q157 165 157 146Z M158 146Q169 147 176 141M168 146q-4 8 9 18M166 137q5 2 7 6"/></g><g class="organ-path" stroke="#d2dbe3" fill="url(#tissue)" stroke-width=".85" id="path-respiratory"><path d="M156 135 C153 107 141 111 132 129 Q121 147 126 174 Q141 165 151 166 Q157 162 156 135Z M158 132l-17 15 -6 13m7 -14 -7 -5m14 -1 -2 15"/><g transform="translate(320 0) scale(-1 1)"><path d="M156 135 C153 107 141 111 132 129 Q121 147 126 174 Q141 165 151 166 Q157 162 156 135Z M158 132l-17 15 -6 13m7 -14 -7 -5m14 -1 -2 15"/></g></g><g class="organ-path" stroke="#d2dbe3" fill="url(#tissue)" stroke-width=".85" id="path-digestive"><path d="M126 184Q131 170 169 181Q158 196 130 202Z M165 177Q169 187 177 181C198 173 193 206 175 205Q160 198 155 207Q153 200 166 196Z M139 248C126 254 126 207 136 209Q157 215 184 209C198 206 189 243 179 248L163 258V251L181 238L183 218Q160 224 137 218Z M143 223h30q8 0 0 6h-26q-6 2 0 6h22q6 3 0 6h-22"/></g><g class="organ-path" stroke="#d2dbe3" fill="url(#tissue)" stroke-width=".85" id="path-renal"><path d="M138 202C144 193 132 188 126 198S129 220 135 214Q131 207 138 202Z M134 206Q144 208 143 230L155 266"/><g transform="translate(320 0) scale(-1 1)"><path d="M138 202C144 193 132 188 126 198S129 220 135 214Q131 207 138 202Z M134 206Q144 208 143 230L155 266"/></g></g><g class="organ-path" stroke="#d2dbe3" fill="url(#tissue)" stroke-width=".85" id="path-endocrine"><path d="M160 89Q146 74 151 94Q154 101 160 94Z"/><g transform="translate(320 0) scale(-1 1)"><path d="M160 89Q146 74 151 94Q154 101 160 94Z"/></g></g><g class="organ-path" stroke="#d2dbe3" fill="url(#tissue)" stroke-width=".85" id="path-musculoskeletal"><path d="M127 272Q145 268 157 295L158 311L142 301Z M133 299Q130 310 135 313L138 399Q128 416 145 409L141 313Q149 299 133 299Z M132 417L144 417L132 526H128Z M94 120Q103 109 104 124L80 201L74 201Z M73 208L79 210L54 274H51Z"/><g transform="translate(320 0) scale(-1 1)"><path d="M127 272Q145 268 157 295L158 311L142 301Z M133 299Q130 310 135 313L138 399Q128 416 145 409L141 313Q149 299 133 299Z M132 417L144 417L132 526H128Z M94 120Q103 109 104 124L80 201L74 201Z M73 208L79 210L54 274H51Z"/></g></g><g class="organ-path" stroke="#d2dbe3" fill="url(#tissue)" stroke-width=".85" id="path-reproductive"><path d="M147 267Q160 260 173 267Q179 282 160 289Q141 282 147 267Z"/></g><g class="organ-path" stroke="#d2dbe3" fill="url(#tissue)" stroke-width=".85" id="path-sensory"><path d="M165 55Q172 48 179 55Q173 61 165 55Z"/><g transform="translate(320 0) scale(-1 1)"><path d="M165 55Q172 48 179 55Q173 61 165 55Z"/></g></g><g class="organ-node" data-organ="nervous" role="button" tabindex="0" aria-label="nervous system">
+<path d="M151 34L150 33H23" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g transform="translate(151 34)"><circle r="12" fill="transparent"/><circle class="pulse-circle" r="8" fill="none" stroke="currentColor"/><circle r="3.1" fill="currentColor" stroke="#111"/></g>
+<circle cx="23" cy="33" r="22" fill="transparent"/><circle class="badge" cx="23" cy="33" r="14" fill="#101216" stroke="currentColor"/>
+<text x="23" y="37" text-anchor="middle" font-family="Arial" font-size="11" fill="currentColor">01</text></g><g class="organ-node" data-organ="cardiovascular" role="button" tabindex="0" aria-label="cardiovascular system">
+<path d="M173 157L185 145H297" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g transform="translate(173 157)"><circle r="12" fill="transparent"/><circle class="pulse-circle" r="8" fill="none" stroke="currentColor"/><circle r="3.1" fill="currentColor" stroke="#111"/></g>
+<circle cx="297" cy="145" r="22" fill="transparent"/><circle class="badge" cx="297" cy="145" r="14" fill="#101216" stroke="currentColor"/>
+<text x="297" y="149" text-anchor="middle" font-family="Arial" font-size="11" fill="currentColor">02</text></g><g class="organ-node" data-organ="respiratory" role="button" tabindex="0" aria-label="respiratory system">
+<path d="M136 148L120 132H23" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g transform="translate(136 148)"><circle r="12" fill="transparent"/><circle class="pulse-circle" r="8" fill="none" stroke="currentColor"/><circle r="3.1" fill="currentColor" stroke="#111"/></g>
+<circle cx="23" cy="132" r="22" fill="transparent"/><circle class="badge" cx="23" cy="132" r="14" fill="#101216" stroke="currentColor"/>
+<text x="23" y="136" text-anchor="middle" font-family="Arial" font-size="11" fill="currentColor">03</text></g><g class="organ-node" data-organ="digestive" role="button" tabindex="0" aria-label="digestive system">
+<path d="M148 228L133 213H23" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g transform="translate(148 228)"><circle r="12" fill="transparent"/><circle class="pulse-circle" r="8" fill="none" stroke="currentColor"/><circle r="3.1" fill="currentColor" stroke="#111"/></g>
+<circle cx="23" cy="213" r="22" fill="transparent"/><circle class="badge" cx="23" cy="213" r="14" fill="#101216" stroke="currentColor"/>
+<text x="23" y="217" text-anchor="middle" font-family="Arial" font-size="11" fill="currentColor">04</text></g><g class="organ-node" data-organ="renal" role="button" tabindex="0" aria-label="renal system">
+<path d="M187 204L196 195H297" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g transform="translate(187 204)"><circle r="12" fill="transparent"/><circle class="pulse-circle" r="8" fill="none" stroke="currentColor"/><circle r="3.1" fill="currentColor" stroke="#111"/></g>
+<circle cx="297" cy="195" r="22" fill="transparent"/><circle class="badge" cx="297" cy="195" r="14" fill="#101216" stroke="currentColor"/>
+<text x="297" y="199" text-anchor="middle" font-family="Arial" font-size="11" fill="currentColor">05</text></g><g class="organ-node" data-organ="endocrine" role="button" tabindex="0" aria-label="endocrine system">
+<path d="M160 90L152 82H23" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g transform="translate(160 90)"><circle r="12" fill="transparent"/><circle class="pulse-circle" r="8" fill="none" stroke="currentColor"/><circle r="3.1" fill="currentColor" stroke="#111"/></g>
+<circle cx="23" cy="82" r="22" fill="transparent"/><circle class="badge" cx="23" cy="82" r="14" fill="#101216" stroke="currentColor"/>
+<text x="23" y="86" text-anchor="middle" font-family="Arial" font-size="11" fill="currentColor">06</text></g><g class="organ-node" data-organ="musculoskeletal" role="button" tabindex="0" aria-label="musculoskeletal system">
+<path d="M187 412L209 434H297" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g transform="translate(187 412)"><circle r="12" fill="transparent"/><circle class="pulse-circle" r="8" fill="none" stroke="currentColor"/><circle r="3.1" fill="currentColor" stroke="#111"/></g>
+<circle cx="297" cy="434" r="22" fill="transparent"/><circle class="badge" cx="297" cy="434" r="14" fill="#101216" stroke="currentColor"/>
+<text x="297" y="438" text-anchor="middle" font-family="Arial" font-size="11" fill="currentColor">07</text></g><g class="organ-node" data-organ="reproductive" role="button" tabindex="0" aria-label="reproductive system">
+<path d="M160 278L179 297H297" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g transform="translate(160 278)"><circle r="12" fill="transparent"/><circle class="pulse-circle" r="8" fill="none" stroke="currentColor"/><circle r="3.1" fill="currentColor" stroke="#111"/></g>
+<circle cx="297" cy="297" r="22" fill="transparent"/><circle class="badge" cx="297" cy="297" r="14" fill="#101216" stroke="currentColor"/>
+<text x="297" y="301" text-anchor="middle" font-family="Arial" font-size="11" fill="currentColor">08</text></g><g class="organ-node" data-organ="sensory" role="button" tabindex="0" aria-label="sensory system">
+<path d="M172 55L182 65H297" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g transform="translate(172 55)"><circle r="12" fill="transparent"/><circle class="pulse-circle" r="8" fill="none" stroke="currentColor"/><circle r="3.1" fill="currentColor" stroke="#111"/></g>
+<circle cx="297" cy="65" r="22" fill="transparent"/><circle class="badge" cx="297" cy="65" r="14" fill="#101216" stroke="currentColor"/>
+<text x="297" y="69" text-anchor="middle" font-family="Arial" font-size="11" fill="currentColor">09</text></g></svg>
           </div>
 
           <!-- Right Column: Editorial Organ Detail Panel -->
@@ -1432,7 +1377,7 @@
       if (activePath) activePath.classList.add('active');
 
       document.querySelectorAll('.organ-node').forEach(n => {
-        n.classList.toggle('active', n.dataset.organ === id);
+        n.setAttribute('aria-pressed',String(n.dataset.organ === id)); n.classList.toggle('active', n.dataset.organ === id);
       });
 
       // Smoothly update panel text
@@ -1460,6 +1405,9 @@
 
     // Bind SVG organ hotspots (hover + click)
     document.querySelectorAll('.organ-node').forEach(node => {
+      node.addEventListener('keydown', e => {
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();selectOrgan(node.dataset.organ);}
+      });
       node.addEventListener('click', () => selectOrgan(node.dataset.organ));
       node.addEventListener('mouseenter', () => selectOrgan(node.dataset.organ));
     });
