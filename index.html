@@ -1,11 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GWIN Labs Private Limited — Prevention With Precision | Genomic Interpretation &amp; Preventive Healthcare</title>
   <meta name="description" content="GWIN Labs Private Limited (Gene Whirlpool Interpretation Network). Premium genomic interpretation, Whole Exome Sequencing analysis, and personalised preventive healthcare. Prevention With Precision." />
   <meta name="theme-color" content="#060607" />
+  <script>
+    // Restore the preferred theme before rendering (default: original dark theme).
+    try {
+      const savedTheme = localStorage.getItem('gwinlabs-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (_) { /* Storage can be unavailable in private browsing. */ }
+    document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === 'light' ? '#FFFFFF' : '#060607';
+  </script>
 
   <!-- Custom SVG Favicon (DNA-to-Whirlpool I Emblem) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060607'/%3E%3Ccircle cx='32' cy='21' r='13' fill='none' stroke='%23B3001B' stroke-width='2.2'/%3E%3Cpath d='M32 8a9 9 0 0 1 9 9c0 4.8-3.8 8.2-9 8.2s-6.5-2.8-6.5-5.5 2.5-4.5 5-4.5 3.5 1.8 3.5 3.5' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M28 31c0 6 8 6 8 12s-8 6-8 12' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M36 31c0 6-8 6-8 12s8 6 8 12' fill='none' stroke='%23B3001B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='24' y1='56' x2='40' y2='56' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -24,10 +32,10 @@
           colors: {
             gwinRed: '#B3001B',
             gwinRedDark: '#990014',
-            gwinBlack: '#060607',
-            gwinCharcoal: '#0D0D0F',
-            gwinWhite: '#FFFFFF',
-            gwinOffWhite: '#F4F4F5',
+            gwinBlack: 'rgb(var(--gwin-surface) / <alpha-value>)',
+            gwinCharcoal: 'rgb(var(--gwin-raised) / <alpha-value>)',
+            gwinWhite: 'rgb(var(--gwin-ink) / <alpha-value>)',
+            gwinOffWhite: 'rgb(var(--gwin-muted) / <alpha-value>)',
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -47,11 +55,17 @@
       --charcoal: #0D0D0F;
       --white: #FFFFFF;
       --offwhite: #F4F4F5;
+      --gwin-surface: 6 6 7;
+      --gwin-raised: 13 13 15;
+      --gwin-ink: 255 255 255;
+      --gwin-muted: 244 244 245;
+      --gwin-rule: rgba(255, 255, 255, .14);
+      color-scheme: dark;
     }
 
     html {
-      background-color: var(--black);
-      color: var(--white);
+      background-color: rgb(var(--gwin-surface));
+      color: rgb(var(--gwin-ink));
       font-family: 'Inter', sans-serif;
     }
 
@@ -63,7 +77,7 @@
 
     /* Hairline editorial rules */
     .rule-white-subtle {
-      border-color: rgba(255, 255, 255, 0.14);
+      border-color: var(--gwin-rule);
     }
     .rule-black-subtle {
       border-color: rgba(6, 6, 7, 0.14);
@@ -159,7 +173,7 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #060607;
+      background: rgb(var(--gwin-surface));
     }
     ::-webkit-scrollbar-thumb {
       background: #B3001B;
@@ -186,6 +200,63 @@
     .nav-link:hover::after,
     .nav-link.active::after {
       width: 100%;
+    }
+
+    /* Theme uses semantic surfaces and ink rather than an image-wide invert. */
+    :root[data-theme="light"] {
+      --gwin-surface: 255 255 255;
+      --gwin-raised: 248 247 247;
+      --gwin-ink: 20 20 22;
+      --gwin-muted: 35 35 40;
+      --gwin-rule: rgba(20, 20, 22, .19);
+      color-scheme: light;
+    }
+    :root[data-theme="light"] :is(#programme, .brand-swatch) {
+      --gwin-surface: 6 6 7;
+      --gwin-raised: 13 13 15;
+      --gwin-ink: 255 255 255;
+      --gwin-muted: 244 244 245;
+      --gwin-rule: rgba(255, 255, 255, .14);
+    }
+    :root[data-theme="light"] .bg-gwinRed { --gwin-ink: 255 255 255; }
+    /* Improve contrast of low-opacity secondary text on light backgrounds. */
+    :root[data-theme="light"] :is(
+      [class~="text-gwinOffWhite/30"], [class~="text-gwinOffWhite/40"],
+      [class~="text-gwinOffWhite/45"], [class~="text-gwinOffWhite/50"],
+      [class~="text-gwinOffWhite/55"], [class~="text-gwinOffWhite/60"],
+      [class~="text-gwinOffWhite/65"]
+    ):not(#programme *, .brand-swatch *, .brand-swatch) {
+      color: #505057;
+    }
+    :root[data-theme="light"] #condition-search::placeholder { color: #62626a; }
+    :root[data-theme="light"] :is(#site-header, #home, footer) svg [fill="#FFFFFF"] { fill: #141416; }
+    :root[data-theme="light"] :is(#site-header, #home, footer) svg [stroke="#FFFFFF"] { stroke: #141416; }
+    :root[data-theme="light"] #anatomy-svg .organ-node { color: #51545b; }
+    :root[data-theme="light"] #anatomy-svg .organ-node .badge { fill: #FFFFFF; }
+    :root[data-theme="light"] #anatomy-svg .organ-node:is(:hover,:focus-visible,.active) { color: #B3001B; }
+    ::selection { background: #B3001B; color: #FFFFFF; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .theme-switch { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 38px; padding: 0 12px; border: 1px solid var(--gwin-rule); border-radius: 5px;
+      color: rgb(var(--gwin-ink)); background: rgb(var(--gwin-raised)); cursor: pointer; }
+    .theme-switch:hover, .social-link:hover { border-color: #B3001B; color: #B3001B; }
+    .theme-switch:focus-visible, .social-link:focus-visible { outline: 2px solid #B3001B; outline-offset: 3px; }
+    .theme-switch svg { width: 18px; height: 18px; flex: 0 0 18px; }
+    .theme-switch-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+    .theme-icon-sun { display: none; }
+    :root[data-theme="light"] .theme-icon-sun { display: block; }
+    :root[data-theme="light"] .theme-icon-moon { display: none; }
+    .social-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .social-link { display: inline-flex; align-items: center; gap: 7px; min-height: 38px;
+      padding: 7px 10px; border: 1px solid var(--gwin-rule); border-radius: 5px;
+      text-decoration: none; font-size: 12px; color: rgb(var(--gwin-ink)); }
+    .social-link svg { width: 16px; height: 16px; flex: 0 0 16px; }
+    .social-link[aria-disabled="true"] { cursor: default; opacity: .55; pointer-events: none; }
+    @media (max-width: 767px) {
+      .theme-switch { width: 38px; padding: 0; }
+      .theme-switch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .header-actions { gap: 4px; }
     }
   </style>
 </head>
@@ -238,6 +309,12 @@
         <a href="#contact" class="nav-link text-xs uppercase tracking-[0.22em] text-gwinOffWhite/75 hover:text-gwinWhite transition-colors">Contact Us</a>
       </nav>
 
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="theme-switch" aria-label="Light mode" aria-pressed="false" title="Switch to light mode">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M20.5 15A8.5 8.5 0 0 1 9 3.5 8.5 8.5 0 1 0 20.5 15Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" stroke-linecap="round"/></svg>
+          <span class="theme-switch-label">Dark</span>
+        </button>
       <!-- Mobile Hamburger Button -->
       <button id="mobile-menu-btn" class="md:hidden p-2 text-gwinWhite focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
         <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -247,6 +324,7 @@
           <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
+      </div>
     </div>
 
     <!-- Mobile Dropdown Menu -->
@@ -869,7 +947,7 @@
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
           
-          <!-- Left Column: Company Details & Placeholders -->
+          <!-- Left Column: Company Details -->
           <div class="lg:col-span-5">
             <div class="flex items-center gap-3 mb-4">
               <span class="w-6 h-px bg-gwinRed"></span>
@@ -879,7 +957,7 @@
               Contact GWIN
             </h2>
             <p class="text-sm text-gwinOffWhite/70 font-light leading-relaxed mb-10">
-              For enquiries regarding our integrated preventive health programme, diagnostic or institutional collaborations, or general information, please reach out to our team.
+              This page provides information about GWIN. Public enquiry channels are not available on this website yet.
             </p>
 
             <div class="space-y-7 border-t rule-white-subtle pt-8 text-sm">
@@ -889,16 +967,8 @@
                 <p class="text-xs text-gwinOffWhite/55 font-light mt-0.5">Gene Whirlpool Interpretation Network</p>
               </div>
               <div>
-                <span class="block text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-1.5">Email</span>
-                <p class="text-gwinOffWhite/90 font-light">enquiries@gwinlabs.com <span class="text-[10px] text-gwinOffWhite/40 uppercase tracking-wider ml-1">[Placeholder]</span></p>
-              </div>
-              <div>
-                <span class="block text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-1.5">Telephone</span>
-                <p class="text-gwinOffWhite/90 font-light">+91 [Placeholder]</p>
-              </div>
-              <div>
-                <span class="block text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-1.5">Registered Office Address</span>
-                <p class="text-gwinOffWhite/90 font-light">[Registered Address Placeholder]</p>
+                <span class="block text-[10px] uppercase tracking-[0.24em] text-gwinRed mb-1.5">Contact details</span>
+                <p class="text-gwinOffWhite/90 font-light">Verified contact details will be published when available.</p>
               </div>
               <div class="pt-4 border-t rule-white-subtle grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
@@ -913,64 +983,22 @@
             </div>
           </div>
 
-          <!-- Right Column: Functional Validated Contact Form -->
+          <!-- Right Column: Enquiry Availability Notice (no data collection) -->
           <div class="lg:col-span-7 bg-gwinCharcoal border rule-white-subtle p-7 sm:p-10">
-            <h3 class="font-serif text-2xl sm:text-3xl text-gwinWhite mb-2">Submit an Enquiry</h3>
-            <p class="text-xs text-gwinRed font-medium mb-7 flex items-center gap-2">
-              <span class="w-1.5 h-1.5 bg-gwinRed inline-block shrink-0"></span>
-              Please do not submit sensitive genetic, clinical, or medical information through this website contact form.
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-6 h-px bg-gwinRed"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-gwinOffWhite/70">Enquiry status</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-gwinWhite mb-4">Online enquiries are not open yet</h3>
+            <p class="text-sm text-gwinOffWhite/75 font-light leading-relaxed mb-7">
+              This website is informational. It does not submit enquiries or reserve appointments. A verified contact channel will be available here in the future.
             </p>
-
-            <form id="contact-form" novalidate class="space-y-6">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label for="cf-name" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Full Name *</label>
-                  <input id="cf-name" name="name" type="text" required placeholder="Your full name"
-                    class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors" />
-                </div>
-                <div>
-                  <label for="cf-email" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Email Address *</label>
-                  <input id="cf-email" name="email" type="email" required placeholder="name@example.com"
-                    class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label for="cf-phone" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Phone Number</label>
-                  <input id="cf-phone" name="phone" type="tel" placeholder="+91"
-                    class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors" />
-                </div>
-                <div>
-                  <label for="cf-type" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Enquiry Type *</label>
-                  <select id="cf-type" name="enquiry_type" required
-                    class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors">
-                    <option value="Patient/Customer Enquiry">Patient / Customer Enquiry</option>
-                    <option value="Partnership Enquiry">Partnership Enquiry</option>
-                    <option value="General Enquiry">General Enquiry</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label for="cf-message" class="block text-[10px] uppercase tracking-[0.22em] text-gwinOffWhite/70 mb-2">Message *</label>
-                <textarea id="cf-message" name="message" rows="4" required placeholder="How may we assist you? (Avoid sharing medical or genetic records.)"
-                  class="w-full bg-gwinBlack border rule-white-subtle focus:border-gwinRed text-gwinWhite px-4 py-3 text-sm focus:outline-none transition-colors resize-none"></textarea>
-              </div>
-
-              <p id="form-error" class="hidden text-xs text-gwinRed border border-gwinRed/50 bg-gwinRed/10 px-4 py-3"></p>
-
-              <div id="form-success" class="hidden border border-gwinWhite/30 bg-gwinBlack px-5 py-5">
-                <p class="font-serif text-xl text-gwinWhite mb-1">Enquiry Received</p>
-                <p class="text-xs text-gwinOffWhite/75 font-light leading-relaxed">
-                  Thank you for contacting GWIN Labs Private Limited. This demonstration confirmation is ready to be connected to a GitHub Pages–compatible form endpoint (such as Formspree or Web3Forms).
-                </p>
-              </div>
-
-              <button type="submit" class="w-full sm:w-auto px-10 py-4 bg-gwinRed hover:bg-gwinRedDark text-gwinWhite text-xs uppercase tracking-[0.22em] font-medium transition-colors duration-200">
-                Send Enquiry
-              </button>
-            </form>
+            <div class="border rule-white-subtle bg-gwinBlack px-5 py-5">
+              <p class="text-xs text-gwinRed font-medium flex items-start gap-2">
+                <span class="w-1.5 h-1.5 mt-1.5 bg-gwinRed inline-block shrink-0"></span>
+                Please do not share personal, genetic, clinical or medical information through this website.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -1002,6 +1030,20 @@
           <p class="text-xs text-gwinOffWhite/55 font-light max-w-sm leading-relaxed">
             GWIN Labs Private Limited — Gene Whirlpool Interpretation Network. Genomic interpretation, preventive healthcare, and longevity assessment.
           </p>
+          <div class="mt-6" aria-label="GWIN Labs social media">
+            <h4 class="text-[10px] uppercase tracking-[0.24em] text-gwinRed">Follow GWIN</h4>
+            <div class="social-list">
+              <a href="https://www.linkedin.com/company/144323305/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GWIN Labs on LinkedIn (opens in a new tab)">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5H3.2V21h3.3zM4.85 3a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM21 13.5c0-3.1-1.65-5.3-4.5-5.3-1.6 0-2.9.8-3.5 1.8V8.5H9.8V21H13v-6.8c0-1.9.8-3 2.3-3 1.6 0 2.2 1.1 2.2 3V21H21z"/></svg>LinkedIn
+              </a>
+              <a href="https://www.instagram.com/gwinlabspvtltd/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GWIN Labs on Instagram (opens in a new tab)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>Instagram
+              </a>
+              <span class="social-link" aria-disabled="true" title="Facebook link not available yet">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.8l.5-3H14V8.1c0-.9.3-1.5 1.7-1.5H17V4a18 18 0 0 0-2.4-.2C12.2 3.8 10.5 5.3 10.5 8v2H7.7v3h2.8v8z"/></svg>Facebook
+              </span>
+            </div>
+          </div>
         </div>
 
         <!-- Quick Links -->
@@ -1052,7 +1094,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- 1. Primary Horizontal Logo -->
-        <div class="bg-gwinBlack border rule-white-subtle p-6 flex flex-col items-center justify-center min-h-[160px]">
+        <div class="brand-swatch bg-gwinBlack border rule-white-subtle p-6 flex flex-col items-center justify-center min-h-[160px]">
           <svg viewBox="0 0 186 44" class="h-10 w-auto mb-2">
             <text x="0" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">G</text>
             <text x="42" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">W</text>
@@ -1070,7 +1112,7 @@
         </div>
 
         <!-- 2. Standalone Emblem -->
-        <div class="bg-gwinBlack border rule-white-subtle p-6 flex flex-col items-center justify-center min-h-[160px]">
+        <div class="brand-swatch bg-gwinBlack border rule-white-subtle p-6 flex flex-col items-center justify-center min-h-[160px]">
           <svg viewBox="0 0 40 44" class="h-14 w-auto mb-4">
             <g transform="translate(8, 2)">
               <circle cx="12" cy="11" r="10.5" fill="none" stroke="#B3001B" stroke-width="1.4"/>
@@ -1084,7 +1126,7 @@
         </div>
 
         <!-- 3. Black & White Variant (On Pure White) -->
-        <div class="bg-gwinWhite border rule-black-subtle p-6 flex flex-col items-center justify-center min-h-[160px]">
+        <div class="brand-swatch bg-gwinWhite border rule-black-subtle p-6 flex flex-col items-center justify-center min-h-[160px]">
           <svg viewBox="0 0 186 44" class="h-10 w-auto mb-2">
             <text x="0" y="34" fill="#060607" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">G</text>
             <text x="42" y="34" fill="#060607" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">W</text>
@@ -1102,7 +1144,7 @@
         </div>
 
         <!-- 4. Red & White Variant -->
-        <div class="bg-gwinRed border border-gwinRed p-6 flex flex-col items-center justify-center min-h-[160px]">
+        <div class="brand-swatch bg-gwinRed border border-gwinRed p-6 flex flex-col items-center justify-center min-h-[160px]">
           <svg viewBox="0 0 186 44" class="h-10 w-auto mb-2">
             <text x="0" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">G</text>
             <text x="42" y="34" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="38" letter-spacing="4">W</text>
@@ -1121,7 +1163,7 @@
       </div>
 
       <!-- 5. Favicon Preview Row -->
-      <div class="mt-6 bg-gwinBlack border rule-white-subtle p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="brand-swatch mt-6 bg-gwinBlack border rule-white-subtle p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-4">
           <div class="w-10 h-10 bg-gwinBlack border rule-white-subtle flex items-center justify-center">
             <svg viewBox="0 0 40 44" class="h-7 w-7">
@@ -1147,6 +1189,27 @@
       </div>
     </div>
   </div>
+
+  <script id="gwin-theme-script">
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const label = toggle.querySelector('.theme-switch-label');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(mode, persist = true) {
+        const light = mode === 'light';
+        const theme = light ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        toggle.setAttribute('aria-pressed', String(light));
+        toggle.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+        label.textContent = light ? 'Light' : 'Dark';
+        meta.content = light ? '#FFFFFF' : '#060607';
+        if (persist) { try { localStorage.setItem('gwinlabs-theme', theme); } catch (_) {} }
+      }
+      applyTheme(root.dataset.theme, false);
+      toggle.addEventListener('click', () => applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
+    })();
+  </script>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
@@ -1521,36 +1584,6 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !brandModal.classList.contains('hidden')) closeBrandModal();
-    });
-
-    // ---------- 7. Contact Form Validation ----------
-    const contactForm = document.getElementById('contact-form');
-    const formError = document.getElementById('form-error');
-    const formSuccess = document.getElementById('form-success');
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      formError.classList.add('hidden');
-      formSuccess.classList.add('hidden');
-
-      const name = document.getElementById('cf-name').value.trim();
-      const email = document.getElementById('cf-email').value.trim();
-      const message = document.getElementById('cf-message').value.trim();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-      if (!name || !email || !message) {
-        formError.textContent = 'Please complete all required fields (Name, Email, and Message).';
-        formError.classList.remove('hidden');
-        return;
-      }
-      if (!emailRegex.test(email)) {
-        formError.textContent = 'Please enter a valid email address.';
-        formError.classList.remove('hidden');
-        return;
-      }
-
-      formSuccess.classList.remove('hidden');
-      contactForm.reset();
     });
 
     // ---------- 8. Active Navigation State on Scroll ----------
